@@ -161,6 +161,7 @@ export default async function GuideDetail({
           updated={guide.updated}
           readingTime={guide.readingTime}
           toc={[...skolkoStoitVnedrenieIiToc]}
+          faq={[...skolkoStoitVnedrenieIiFaq]}
           cta={{
             href: "/contact?intent=Смета%20на%20внедрение%20ИИ",
             label: "Запросить смету",
@@ -175,6 +176,7 @@ export default async function GuideDetail({
           updated={guide.updated}
           readingTime={guide.readingTime}
           toc={[...kakVybratPodryadchikaToc]}
+          faq={[...kakVybratPodryadchikaFaq]}
           cta={{
             href: "/contact?intent=ИИ-аудит%20и%20выбор%20подрядчика",
             label: "Проверить нас на чек-листе",

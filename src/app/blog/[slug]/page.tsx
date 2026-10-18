@@ -35,6 +35,21 @@ import {
   sravnenieResheniyFaq,
   sravnenieResheniyToc,
 } from "@/components/blog/SravnenieResheniy";
+import {
+  SvoyPoiskTurovNaApi,
+  svoyPoiskTurovNaApiFaq,
+  svoyPoiskTurovNaApiToc,
+} from "@/components/blog/SvoyPoiskTurovNaApi";
+import {
+  IiAssistentMessendzhery152fz,
+  iiAssistentMessendzhery152fzFaq,
+  iiAssistentMessendzhery152fzToc,
+} from "@/components/blog/IiAssistentMessendzhery152fz";
+import {
+  ZayavkiVNerabocheeVremya,
+  zayavkiVNerabocheeVremyaFaq,
+  zayavkiVNerabocheeVremyaToc,
+} from "@/components/blog/ZayavkiVNerabocheeVremya";
 import { articleJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import { blogPosts, getBlogPost } from "@/lib/blog-data";
 
@@ -76,6 +91,9 @@ export default async function BlogPostPage({
   const isOperator = slug === "ii-dlya-turoperatora";
   const isHotel = slug === "ii-dlya-otelya";
   const isCompare = slug === "ii-dlya-turagentstva-sravnenie-resheniy";
+  const isApiSearch = slug === "svoy-poisk-turov-na-api";
+  const isMessengers = slug === "ii-assistent-v-messendzherah-152-fz";
+  const isAfterHours = slug === "zayavki-v-nerabochee-vremya";
 
   return (
     <PageShell>
@@ -103,6 +121,15 @@ export default async function BlogPostPage({
       {isHotel && <JsonLd data={faqJsonLd([...iiDlyaOtelyaFaq])} />}
       {isCompare && (
         <JsonLd data={faqJsonLd([...sravnenieResheniyFaq])} />
+      )}
+      {isApiSearch && (
+        <JsonLd data={faqJsonLd([...svoyPoiskTurovNaApiFaq])} />
+      )}
+      {isMessengers && (
+        <JsonLd data={faqJsonLd([...iiAssistentMessendzhery152fzFaq])} />
+      )}
+      {isAfterHours && (
+        <JsonLd data={faqJsonLd([...zayavkiVNerabocheeVremyaFaq])} />
       )}
 
       <PageHero
@@ -145,6 +172,7 @@ export default async function BlogPostPage({
           updated={post.publishedDisplay}
           readingTime={post.readingTime}
           toc={[...iiAssistentVsChatBotToc]}
+          faq={[...iiAssistentVsChatBotFaq]}
           cta={{
             href: "/contact?intent=Получить%20ИИ-аудит",
             label: "Получить ИИ-аудит",
@@ -159,6 +187,7 @@ export default async function BlogPostPage({
           updated={post.publishedDisplay}
           readingTime={post.readingTime}
           toc={[...iiDlyaTuragentstva7ScenarievToc]}
+          faq={[...iiDlyaTuragentstva7ScenarievFaq]}
           cta={{
             href: "/contact?intent=Пилот%20ИИ%20для%20турагентства",
             label: "Запросить пилот за 2 недели",
@@ -173,6 +202,7 @@ export default async function BlogPostPage({
           updated={post.publishedDisplay}
           readingTime={post.readingTime}
           toc={[...iiDlyaTuroperatoraToc]}
+          faq={[...iiDlyaTuroperatoraFaq]}
           cta={{
             href: "/contact?intent=ИИ%20для%20туроператора",
             label: "Получить ИИ-аудит туроператора",
@@ -187,6 +217,7 @@ export default async function BlogPostPage({
           updated={post.publishedDisplay}
           readingTime={post.readingTime}
           toc={[...iiDlyaOtelyaToc]}
+          faq={[...iiDlyaOtelyaFaq]}
           cta={{
             href: "/contact?intent=ИИ%20для%20отеля",
             label: "Запросить пилот для отеля",
@@ -201,12 +232,58 @@ export default async function BlogPostPage({
           updated={post.publishedDisplay}
           readingTime={post.readingTime}
           toc={[...sravnenieResheniyToc]}
+          faq={[...sravnenieResheniyFaq]}
           cta={{
             href: "/contact?intent=Подобрать%20ИИ-решение%20для%20турагентства",
             label: "Помочь выбрать решение",
           }}
         >
           <SravnenieResheniy />
+        </ArticleShell>
+      )}
+
+      {isApiSearch && (
+        <ArticleShell
+          updated={post.publishedDisplay}
+          readingTime={post.readingTime}
+          toc={[...svoyPoiskTurovNaApiToc]}
+          faq={[...svoyPoiskTurovNaApiFaq]}
+          cta={{
+            href: "/contact?intent=Поиск%20туров%20на%20API",
+            label: "Обсудить свой поиск туров",
+          }}
+        >
+          <SvoyPoiskTurovNaApi />
+        </ArticleShell>
+      )}
+
+      {isMessengers && (
+        <ArticleShell
+          updated={post.publishedDisplay}
+          readingTime={post.readingTime}
+          toc={[...iiAssistentMessendzhery152fzToc]}
+          faq={[...iiAssistentMessendzhery152fzFaq]}
+          cta={{
+            href: "/contact?intent=ИИ-ассистент%20в%20мессенджерах",
+            label: "Обсудить ассистента и каналы",
+          }}
+        >
+          <IiAssistentMessendzhery152fz />
+        </ArticleShell>
+      )}
+
+      {isAfterHours && (
+        <ArticleShell
+          updated={post.publishedDisplay}
+          readingTime={post.readingTime}
+          toc={[...zayavkiVNerabocheeVremyaToc]}
+          faq={[...zayavkiVNerabocheeVremyaFaq]}
+          cta={{
+            href: "/contact?intent=Заявки%20в%20нерабочее%20время",
+            label: "Закрыть ночные заявки",
+          }}
+        >
+          <ZayavkiVNerabocheeVremya />
         </ArticleShell>
       )}
 

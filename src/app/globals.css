@@ -382,8 +382,38 @@ h6 {
   line-height: 1.78;
 }
 
-.prose-article > * + * {
+/* Статьи обёрнуты в <section>: без второго селектора абзацы и списки внутри
+ * секций шли без отступов (margin 0 после Tailwind preflight). */
+.prose-article > * + *,
+.prose-article section > * + *,
+.prose-article section > div > * + * {
   margin-top: 1.05rem;
+}
+
+/* Таблицы сравнения: на телефоне прокручиваются внутри себя, а не режутся. */
+.prose-article table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  -webkit-overflow-scrolling: touch;
+}
+
+.prose-article th,
+.prose-article td {
+  min-width: 9rem;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(0, 82, 204, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-article thead th {
+  background: var(--color-blue-50);
+  color: var(--color-heading);
+  font-weight: 700;
 }
 
 .prose-article h2 {
