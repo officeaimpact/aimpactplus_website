@@ -19,15 +19,16 @@ const SERVICES_UPDATED = new Date("2026-09-13");
  * не увидят повода вернуться (в сентябре 35 из 40 URL висели с одной датой).
  */
 const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-10-14",
-  "/about": "2026-10-12",
-  "/navilet-ai": "2026-09-12",
+  "/": "2026-10-18",
+  "/about": "2026-10-18",
+  "/navilet-ai": "2026-10-18",
   "/expertise": "2026-09-12",
-  "/services": "2026-10-14",
-  "/products": "2026-09-13",
-  "/facts": "2026-09-13",
-  "/cities/saint-petersburg": "2026-10-14",
-  "/cities/sochi": "2026-10-14",
+  "/services": "2026-10-18",
+  "/products": "2026-10-18",
+  "/facts": "2026-10-18",
+  "/cities/saint-petersburg": "2026-10-18",
+  "/cities/sochi": "2026-10-18",
+  "/cities/moscow": "2026-10-18",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

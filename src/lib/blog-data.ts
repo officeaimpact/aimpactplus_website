@@ -26,6 +26,7 @@ export const blogPosts: ReadonlyArray<BlogPost> = [
       "Подписка, заказная разработка или конструктор: три модели ИИ для турагентства с ценами и сроками. Сравнение по 6 критериям и 10 вопросов подрядчику.",
     category: "Выбор решения",
     publishedISO: "2026-09-13",
+    updatedISO: "2026-10-18",
     publishedDisplay: "13 сентября 2026",
     readingTime: "13 мин",
     keywords: [
@@ -48,7 +49,7 @@ export const blogPosts: ReadonlyArray<BlogPost> = [
       "Шесть сценариев ИИ для отеля: ассистент на сайте, мессенджеры 24/7, upsell, многоязычность, интеграции с PMS, 152-ФЗ. Кейс отеля Delas.",
     category: "ИИ для отелей",
     publishedISO: "2026-05-27",
-    updatedISO: "2026-10-14",
+    updatedISO: "2026-10-18",
     publishedDisplay: "27 мая 2026",
     readingTime: "11 мин",
     keywords: [
@@ -75,7 +76,7 @@ export const blogPosts: ReadonlyArray<BlogPost> = [
       "ИИ для туроператора: B2B-портал агентов, поддержка туристов 24/7, возвраты, голосовой ассистент, прогноз спроса. Архитектура и 152-ФЗ.",
     category: "ИИ для туроператоров",
     publishedISO: "2026-05-27",
-    updatedISO: "2026-10-14",
+    updatedISO: "2026-10-18",
     publishedDisplay: "27 мая 2026",
     readingTime: "11 мин",
     keywords: [
@@ -99,7 +100,7 @@ export const blogPosts: ReadonlyArray<BlogPost> = [
       "Семь измеримых сценариев ИИ в турагентстве: ночные обращения, FAQ, подбор тура, горящие, передача в CRM, повторные продажи, аналитика.",
     category: "ИИ в турагентствах",
     publishedISO: "2026-05-27",
-    updatedISO: "2026-10-14",
+    updatedISO: "2026-10-18",
     publishedDisplay: "27 мая 2026",
     readingTime: "10 мин",
     keywords: [
@@ -124,7 +125,7 @@ export const blogPosts: ReadonlyArray<BlogPost> = [
       "Чем ИИ-ассистент на языковой модели отличается от сценарного чат-бота: 8 параметров, кейсы из туризма, цены и сроки. Когда хватит бота.",
     category: "ИИ-ассистенты",
     publishedISO: "2026-05-27",
-    updatedISO: "2026-10-14",
+    updatedISO: "2026-10-18",
     publishedDisplay: "27 мая 2026",
     readingTime: "9 мин",
     keywords: [
@@ -148,7 +149,7 @@ export const blogPosts: ReadonlyArray<BlogPost> = [
       "Что такое ИИ-турменеджер простыми словами: чем отличается от чат-бота, какие задачи закрывает в турагентстве и как уживается с менеджерами.",
     category: "ИИ в турагентствах",
     publishedISO: "2026-05-04",
-    updatedISO: "2026-10-14",
+    updatedISO: "2026-10-18",
     publishedDisplay: "4 мая 2026",
     readingTime: "8 мин",
     keywords: [
