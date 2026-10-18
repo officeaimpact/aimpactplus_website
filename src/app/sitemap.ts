@@ -19,13 +19,15 @@ const SERVICES_UPDATED = new Date("2026-09-13");
  * не увидят повода вернуться (в сентябре 35 из 40 URL висели с одной датой).
  */
 const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-10-12",
+  "/": "2026-10-14",
   "/about": "2026-10-12",
   "/navilet-ai": "2026-09-12",
   "/expertise": "2026-09-12",
-  "/services": "2026-09-13",
+  "/services": "2026-10-14",
   "/products": "2026-09-13",
   "/facts": "2026-09-13",
+  "/cities/saint-petersburg": "2026-10-14",
+  "/cities/sochi": "2026-10-14",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -85,14 +87,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogPaths: MetadataRoute.Sitemap = blogPosts.map((p) => ({
     url: absoluteUrl(`/blog/${p.slug}`),
-    lastModified: new Date(p.publishedISO),
+    lastModified: new Date(p.updatedISO ?? p.publishedISO),
     changeFrequency: "monthly",
     priority: 0.75,
   }));
 
   const cityPaths: MetadataRoute.Sitemap = cities.map((c) => ({
     url: absoluteUrl(`/cities/${c.slug}`),
-    lastModified: STATIC_PAGES_UPDATED,
+    lastModified: PAGE_UPDATED[`/cities/${c.slug}`]
+      ? new Date(PAGE_UPDATED[`/cities/${c.slug}`])
+      : STATIC_PAGES_UPDATED,
     changeFrequency: "monthly",
     priority: 0.7,
   }));

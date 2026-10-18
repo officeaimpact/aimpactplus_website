@@ -26,7 +26,7 @@ export function NaviletPreview({ id, merge }: SectionAnchorProps = {}) {
       merge={merge}
       eyebrow="Навылет! AI"
       title="Готовый ИИ-турменеджер для сайта туристической компании"
-      description="Не абстрактный ИИ, а понятный инструмент продаж: диалог, подбор и карточки туров на базе поисковой системы Tourvisor, FAQ и передача заявки менеджеру. К продукту подключено 30+ компаний и офисов отрасли."
+      description="Не абстрактный ИИ, а понятный инструмент продаж: диалог, подбор и карточки туров на базе поисковой системы Tourvisor, FAQ и передача заявки менеджеру. У продукта — 30+ ассистентов на сайтах партнёров и в мессенджерах."
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center">
         <motion.div
@@ -78,7 +78,7 @@ export function NaviletPreview({ id, merge }: SectionAnchorProps = {}) {
             variants={fadeInUp}
             className="text-xs leading-5 text-muted"
           >
-            На базе поисковой системы Tourvisor · от 990 ₽/мес · первый месяц бесплатно
+            Три версии · от 790 ₽/мес · первый месяц бесплатно
           </motion.p>
         </motion.div>
 

@@ -84,7 +84,7 @@ export default async function BlogPostPage({
           title: post.title,
           description: post.description,
           url: `/blog/${post.slug}`,
-          dateModifiedISO: post.publishedISO,
+          dateModifiedISO: post.updatedISO ?? post.publishedISO,
           datePublishedISO: post.publishedISO,
           articleSection: post.category,
           authorIsFounder: true,

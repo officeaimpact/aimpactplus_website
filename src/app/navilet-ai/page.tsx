@@ -23,17 +23,19 @@ import {
   integrations,
   naviletFaq,
   naviletFeatures,
+  naviletGuides,
   naviletPartnerBenefits,
   naviletPartnerProfiles,
   site,
   naviletDemoUrl,
+  naviletVersions,
 } from "@/lib/site-data";
 import { demoScenarios } from "@/lib/scenarios";
 
 export const metadata = pageMetadata({
   title: "Навылет! AI — ИИ-турменеджер для турагентства",
   description:
-    "ИИ-турменеджер «Навылет! AI» для сайта турагентства: подбор туров на базе Tourvisor, консультации и передача заявки в CRM. От 990 ₽/мес, у 30+ компаний.",
+    "ИИ-турменеджер «Навылет! AI» для сайта и MAX: подбор туров на базе Tourvisor и заявка менеджеру. Три версии от 790 ₽/мес, 30+ ассистентов у партнёров.",
   path: "/navilet-ai",
   keywords: [
     "Навылет AI",
@@ -64,17 +66,16 @@ export default function NaviletAi() {
         data={productJsonLd({
           name: site.productName,
           description:
-            "Готовый ИИ-турменеджер для сайта туристической компании: каскадный диалог, подбор туров на базе поисковой системы Tourvisor, FAQ и передача заявки менеджеру. White-label, интеграция с популярными CRM. К продукту подключено 30+ компаний и офисов туристической отрасли; за сезон 2026 года обработано свыше 175 000 сообщений.",
+            "Готовый ИИ-турменеджер для сайта и мессенджера MAX: каскадный диалог, подбор туров на базе поисковой системы Tourvisor (версии «Лид» и «Про»), сводка запроса без подбора (версия «Заявка»), ответы на типовые вопросы и передача заявки менеджеру. White-label, заявки на почту, в U-ON, Telegram и MAX. У продукта — 30+ ассистентов на сайтах партнёров и в мессенджерах; за сезон 2026 года обработано свыше 175 000 сообщений.",
           url: "/navilet-ai",
           brand: site.brand,
           // Цены — как на сайте продукта navilet.ru/tarify (единый источник).
-          offers: {
-            lowPrice: "990",
-            highPrice: "14990",
+          offers: {            lowPrice: "790",
+            highPrice: "7990",
             priceCurrency: "RUB",
             url: `${site.naviletWebsite}/tarify`,
             description:
-              "Подписка: версия «Лид» от 990 ₽/мес, версия «Про» от 1 990 ₽/мес. Первый месяц бесплатно, подключение 0 ₽.",
+              "Подписка, три версии: «Заявка» от 790 ₽/мес, «Лид» от 990 ₽/мес, «Про» от 1 990 ₽/мес; публичные тарифы до 7 990 ₽/мес, «Сеть» — по заявке. Подключение 0 ₽, пробный период — 30 дней с первого диалога и до 200 диалогов.",
           },
         })}
       />
@@ -87,7 +88,7 @@ export default function NaviletAi() {
             <span className="text-gradient">готовый ИИ-турменеджер</span>
           </>
         }
-        description="Не абстрактный ИИ, а понятный инструмент продаж: каскадный диалог, подбор туров на базе поисковой системы Tourvisor, карточки с ценами и фото, FAQ и передача заявки менеджеру. К продукту подключено 30+ компаний и офисов туристической отрасли — от туроператоров до сетей агентств и средств размещения. За сезон 2026 года обработано свыше 175 000 сообщений, 73,4% обращений доходят до подбора тура."
+        description="Не абстрактный ИИ, а понятный инструмент продаж: каскадный диалог, подбор туров на базе поисковой системы Tourvisor, карточки с ценами и фото, FAQ и передача заявки менеджеру. У продукта — 30+ ассистентов на сайтах партнёров и в мессенджерах — от туроператоров до сетей агентств и средств размещения. За сезон 2026 года обработано свыше 175 000 сообщений, 73,4% обращений доходят до подбора тура."
         primaryCta="Попробовать демо"
         primaryHref={naviletDemoUrl("product-hero")}
         primaryCtaGoal="navilet_demo_click"
@@ -124,7 +125,7 @@ export default function NaviletAi() {
           <p className="max-w-2xl text-sm leading-6 text-muted">
             Хотите попробовать ИИ-турменеджера «вживую»? Откройте демо на базе
             поисковой системы Tourvisor — без регистрации. Понравится — запустите
-            своего ассистента: от 990 ₽/мес, первый месяц бесплатно,
+            своего ассистента: от 790 ₽/мес, первый месяц бесплатно,
             подключение 0 ₽.
           </p>
           <a
@@ -138,6 +139,58 @@ export default function NaviletAi() {
             <ExternalLink className="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
+      </SectionWrapper>
+
+      <SectionWrapper
+        id="versii"
+        eyebrow="Версии и цены"
+        title="Три версии на одном движке"
+        description="Версию можно сменить в кабинете в любой момент. Подключение — 0 ₽, пробный период — 30 дней с первого диалога и до 200 диалогов, оплата по счёту без автосписаний."
+        alt
+      >
+        <div className="grid gap-5 md:grid-cols-3">
+          {naviletVersions.map((v) => (
+            <article key={v.id} className="card flex flex-col">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                «{v.name}»
+              </p>
+              <p className="mt-2 text-2xl font-bold text-heading">{v.priceFrom}</p>
+              <p className="mt-2 text-sm font-semibold text-heading">{v.forWhom}</p>
+              <p className="mt-3 flex-1 text-sm leading-6 text-body">{v.text}</p>
+              <a
+                href={naviletDemoUrl(`product-versions-${v.id}`, v.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-analytics-goal="navilet_demo_click"
+                className="btn-outline mt-5 justify-center"
+              >
+                Демо «{v.name}»
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-sm leading-6 text-muted">
+          Сетка тарифов по числу диалогов —{" "}
+          <a
+            href={`${site.naviletWebsite}/tarify`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary underline-offset-2 hover:underline"
+          >
+            navilet.ru/tarify
+          </a>
+          , сравнение версий —{" "}
+          <a
+            href={`${site.naviletWebsite}/versii`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary underline-offset-2 hover:underline"
+          >
+            navilet.ru/versii
+          </a>
+          . Для сетей офисов — тариф «Сеть» по заявке.
+        </p>
       </SectionWrapper>
 
       <NaviletLiveDemo />
@@ -302,11 +355,9 @@ export default function NaviletAi() {
           </div>
           <div className="card flex flex-col justify-between bg-deep text-white">
             <div>
-              <h3 className="text-lg font-bold">Запустим пилот за 2 недели</h3>
+              <h3 className="text-lg font-bold">Подключение — в течение рабочего дня</h3>
               <p className="mt-3 text-sm leading-7 text-blue-100">
-                Базовый сценарий с подбором, FAQ и передачей менеджеру можно
-                подготовить и запустить на сайте клиента за 1–2 недели после
-                аудита.
+                Регистрация — три коротких экрана, доступ в кабинет и код виджета приходят в течение рабочего дня; бот в MAX — за один рабочий день. Индивидуальная white-label доработка — отдельной услугой.
               </p>
             </div>
             <div className="mt-6 flex flex-col gap-2 sm:flex-row">
@@ -330,6 +381,28 @@ export default function NaviletAi() {
       </SectionWrapper>
 
       {/* === ПАРТНЁРСТВО === */}
+      <SectionWrapper
+        eyebrow="Гайды"
+        title="Материалы о продукте на navilet.ru"
+        description="Подробно о версиях, работе без Турвизора, уведомлениях о заявках и связке Tourvisor с CRM."
+      >
+        <ul className="mx-auto grid max-w-4xl gap-3 sm:grid-cols-2">
+          {naviletGuides.map((g) => (
+            <li key={g.href}>
+              <a
+                href={g.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card flex items-center justify-between gap-3 text-sm font-semibold text-heading transition hover:text-primary"
+              >
+                {g.title}
+                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </SectionWrapper>
+
       <SectionWrapper
         eyebrow="Партнёрская программа"
         title="Стать партнёром Навылет! AI"
@@ -377,7 +450,7 @@ export default function NaviletAi() {
       />
       <CtaBand
         title="Готовы попробовать ИИ-турменеджера «Навылет! AI»?"
-        text="Откройте демо на базе поисковой системы Tourvisor и запустите своего ассистента — от 990 ₽/мес, первый месяц бесплатно, подключение 0 ₽."
+        text="Откройте демо трёх версий и запустите своего ассистента — от 790 ₽/мес, первый месяц бесплатно, подключение 0 ₽."
         cta="Попробовать демо"
         href={naviletDemoUrl("product-ctaband")}
         goal="navilet_demo_click"

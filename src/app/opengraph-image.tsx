@@ -129,7 +129,7 @@ export default function OgImage() {
         >
           {[
             "Навылет! AI",
-            "30+ компаний",
+            "30+ ассистентов",
             "Fast Track IT · Сколково",
             site.domainDisplay,
           ].map((badge) => (

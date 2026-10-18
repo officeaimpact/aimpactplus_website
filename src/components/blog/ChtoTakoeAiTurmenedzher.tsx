@@ -131,8 +131,8 @@ export function ChtoTakoeAiTurmenedzher() {
             не требует переделки сайта.
           </li>
           <li>
-            <strong>Мессенджеры</strong> — WhatsApp, Telegram, ВКонтакте, MAX.
-            Один и тот же ИИ работает во всех каналах с единой FAQ-базой.
+            <strong>Мессенджер MAX</strong> — тот же ассистент, что и на
+            сайте, с единой базой ответов.
           </li>
           <li>
             <strong>Tourvisor</strong> — для актуальной выдачи туров и цен.

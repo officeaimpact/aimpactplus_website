@@ -379,16 +379,9 @@ export function KakVybratPodryadchika() {
             <Link href="/cases/magazin-goryashchih-putevok">МГП</Link>,{" "}
             <Link href="/cases/otel-delas">Delas</Link>,{" "}
             <Link href="/cases/infoflot-corporate-ai">ИНФОФЛОТ</Link>;
-            под NDA — 30+ компаний и офисов на «Навылет! AI».
-          </li>
-          <li>
-            <strong>Стек</strong>: GPT-4/Claude через российских провайдеров
-            (с шифрованием на границе), YandexGPT и GigaChat для PII-чувствительных
-            задач, локальные модели по запросу.
-          </li>
-          <li>
-            <strong>152-ФЗ</strong>: договор поручения, хранение в Yandex.Cloud /
-            VK Cloud, маскирование ПДн, согласие в чатах.
+            под NDA — 30+ ассистентов на сайтах партнёров и в мессенджерах на «Навылет! AI».
+          </li>          <li>
+            <strong>152-ФЗ</strong>: договор поручения на обработку персональных данных с каждым клиентом, согласие в чатах.
           </li>
           <li>
             <strong>Сроки</strong>: ИИ-аудит за 1–2 недели → пилот за 2–4

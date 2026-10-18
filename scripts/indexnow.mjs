@@ -12,7 +12,13 @@
 const HOST = "xn----ntbbabzzpj.xn--p1ai"; // ии-туризм.рф в punycode
 const ORIGIN = `https://${HOST}`;
 const KEY = "268681b4289ec81c16c57f57d6d7b262";
-const ENDPOINTS = ["https://yandex.com/indexnow", "https://www.bing.com/indexnow"];
+// Общий хаб IndexNow пересылает уведомление всем участникам (Яндекс, Bing и др.).
+// 14.10.2026 yandex.com/indexnow с Mac был недоступен, хаб принял (200).
+const ENDPOINTS = [
+  "https://api.indexnow.org/indexnow",
+  "https://yandex.com/indexnow",
+  "https://www.bing.com/indexnow",
+];
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -48,11 +54,15 @@ const body = JSON.stringify({
   urlList,
 });
 for (const endpoint of ENDPOINTS) {
-  const res = await fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json; charset=utf-8" },
-    body,
-  });
-  // 200 и 202 — приняли; 422 — URL не принадлежат хосту; 429 — слишком часто.
-  console.log(`${endpoint} → ${res.status} ${(await res.text()).slice(0, 200)}`);
+  try {
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body,
+    });
+    // 200 и 202 — приняли; 422 — URL не принадлежат хосту; 429 — слишком часто.
+    console.log(`${endpoint} → ${res.status} ${(await res.text()).slice(0, 200)}`);
+  } catch (err) {
+    console.log(`${endpoint} → недоступен (${err.cause?.code ?? err.message})`);
+  }
 }
