@@ -1,0 +1,188 @@
+/* A short offer, one connected route, tangible outputs and a first conversation. */
+.geo-service{--space:clamp(64px,6.1vw,101px);--band:#f4f7fc;--body:clamp(16px,1.22vw,19px);--l:clamp(24px,2.02vw,32px)}
+.geo-service :is(.scope,.route,.gains,.prepare) h2{font-size:clamp(38px,3.8vw,60px);text-wrap:balance;letter-spacing:-.05em;line-height:1.04}
+.geo-service :is(.scope,.route,.gains,.prepare) h3{font-size:var(--l);line-height:1.12;letter-spacing:-.039em}
+.geo-service :is(.scope,.route,.gains,.prepare) p,.segment .tailored p{font-size:var(--body,18px);line-height:1.43;letter-spacing:-.013em;margin:10px 0 0;text-wrap:pretty;color:#506078}
+.geo-service :is(.areas,.objects,.timeline){margin:0;padding:0;list-style:none}
+.geo-service :is(.scope,.route,.gains,.prepare){padding-block:var(--space)}
+.geo-service #work,.geo-service #scope,.geo-service #outcomes,.geo-service #before{scroll-margin:0}
+.geo-service .scope,.geo-service .prepare{display:grid;grid-template-columns: .87fr 1.36fr;column-gap:7%;row-gap:0;align-items:start;grid-template-rows:auto 1fr}
+.geo-service .scope{border-top:1px solid var(--stroke)}
+.geo-service .scope h2{max-width:14ch}
+.geo-service .areas{grid-area:1/2/3/3;display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.3vw,54px) 7%}
+.symbol-meaning{width:clamp(33px,2.9vw,45px);display:block;height:auto;margin-bottom:16px}
+.geo-service .areas h3{font-size:clamp(21px,1.8vw,29px)}
+.geo-service .areas p{max-width:32ch;margin-top:8px}
+.geo-service .open-brief p,.geo-service .conversation p{margin:clamp(18px,1.8vw,28px) 0 0;max-width:37ch}
+.personal{display:inline-flex;font-weight:510;color:#2c52bc;align-items:center;font-size:clamp(16px,1.2vw,19px);letter-spacing:-.018em;gap:10px;min-height:44px}
+.personal svg{flex:none}
+.personal:hover{color:#193882}
+.personal:hover svg,.personal:focus-visible svg{transform:translateX(4px)}
+.geo-service .open-brief .personal{margin-top:12px}
+.tailored{display:flex;justify-content:center;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-top:26px}
+.inside .tailored p{margin:0}
+.inside .directory:has(.tailored){padding-bottom:clamp(38px,4.2vw,66px)}
+.route-band,.start-band{background:var(--band)}
+.geo-service .route{--stop:clamp(80px,7vw,110px)}
+.geo-service .timeline{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(42px,4.2vw,70px) -1.7% 0}
+.timeline li{position:relative;text-align:center;padding:0 6%;min-width:0}
+.station{width:100%;height:var(--stop);display:flex;align-items:center;justify-content:center}
+.milestone{display:block;width:var(--stop);height:var(--stop)}
+.connector{position:absolute;height:calc(var(--stop)*.75);width:calc(100% - var(--stop) - 30px);left:calc(50% + var(--stop)/2 + 15px);overflow:visible}
+.connector path{vector-effect:non-scaling-stroke;fill:none;stroke-width:2;stroke-linecap:round}
+.connector .guide{stroke:#d6e0f0}
+.connector .ink{stroke:#7695de;stroke-dasharray:1.21 1.25;stroke-dashoffset:0}
+.geo-service .step-copy{margin-top:clamp(20px,1.8vw,29px)}
+.geo-service .step-copy h3{font-size:clamp(22px,1.9vw,30px)}
+.step-copy h3 span{color:#365ed0;letter-spacing:-.02em;font-weight:510;font-size:.62em;margin-right:.16em;vertical-align:.12em;font-variant-numeric:tabular-nums}
+.geo-service .step-copy p{margin-inline:auto;max-width:28ch}
+.geo-service .objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;margin-top:clamp(36px,3.6vw,57px)}
+.objects li{min-width:0}
+.object{display:block;width:clamp(151px,13.1vw,210px);height:auto;margin:0 0 25px -1.2%}
+.geo-service .objects p{max-width:38ch;margin-top:13px}
+.geo-service .prepare{grid-template-columns: .93fr 1.18fr;column-gap:8%;align-items:start}
+.questions{grid-area:1/2/3/3;min-width:0}
+.geo-service .questions details{border-color:#d6deed;overflow-anchor:none}
+.geo-service .questions details:first-child{border-top:0}
+.geo-service .questions details:last-child{border-bottom:0}
+.geo-service .questions summary{font-size:clamp(19px,1.6vw,26px);font-weight:490;line-height:1.2;padding:22px 43px 22px 0;letter-spacing:-.026em}
+.geo-service .questions details:first-child summary{padding-top:6px;min-height:44px}
+.geo-service .questions details:first-child summary:after{top:calc(50% - 17px)}
+.geo-service .questions .answer p{font-size:var(--body);line-height:1.49;padding:0 32px 22px 0;margin:0;animation:none}
+.geo-service .questions summary:focus-visible{outline-offset:-2px}
+.geo-service .invite{margin-top:28px}
+.geo-service .invite .ask{background:#fff;border-color:#cddbf7}
+.geo-service .invite .ask:hover{background:#e8efff;color:#17254a}
+.geo-service .more{border-top:0}
+.geo-service .flow-toggle{bottom:-28px}
+.geo-service .questions .answer{overflow:hidden}
+.geo-service details.closing-now summary:after{transform:rotate(45deg);color:#51688f}
+@media(min-width:1001px){
+ .vertical-map .route{display:grid;grid-template-columns: .93fr 1.18fr;gap:8%}
+ .vertical-map .timeline{grid-template-columns:1fr;margin:0}
+ .vertical-map .route h2{position:sticky;top:calc(var(--bar) + 60px);align-self:start;max-width:12ch;text-wrap:pretty}
+}
+@media(max-width:1130px){
+ .geo-service .step-copy h3{font-size:20px}
+ .geo-service .objects h3{font-size:23px}
+ .geo-service .areas{column-gap:5%}
+ .geo-service .objects{gap:4%}
+ .geo-service .objects p{margin-top:9px}
+}
+@media(max-width:1000px){
+ .geo-service{--space:58px;--l:23px}
+ .geo-service .scope,.geo-service .prepare{grid-template-columns:.94fr 1.25fr;column-gap:6%}
+ .geo-service .areas{gap:24px;grid-template-columns:1fr}
+ .areas li{display:flex;align-items:flex-start;gap:15px}
+ .symbol-meaning{width:35px;flex:none;margin:1px 0 0}
+ .geo-service .areas p{margin-top:5px;max-width:40ch}
+ .geo-service .objects{gap:3.5%}
+ .geo-service .objects h3{font-size:21px}
+ .geo-service .object{width:123px}
+ .geo-service .invite{margin-top:20px}
+ .geo-service .route{display:grid;grid-template-columns:.94fr 1.25fr;gap:6%}
+ .geo-service .timeline{display:grid;grid-template-columns:1fr;margin:0}
+ .geo-service .route h2{position:sticky;top:calc(var(--bar) + 36px);align-self:start;text-wrap:pretty}
+}
+@media(max-width:760px){
+ .geo-service{--space:43px;--l:22px}
+ .geo-service :is(.scope,.route,.gains,.prepare) h2{font-size:clamp(30px,8.15vw,42px);max-width:100%;position:static}
+ .geo-service :is(.scope,.route,.gains,.prepare){display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .geo-service .areas,.geo-service .timeline,.geo-service .objects{margin-top:29px}
+ .geo-service .areas{gap:21px}
+ .geo-service .open-brief{margin-top:24px;border-top:1px solid var(--rule);padding-top:20px}
+ .geo-service .open-brief p,.geo-service .conversation p{margin:0;max-width:44ch}
+ .geo-service .open-brief .personal{margin-top:4px}
+ .geo-service .objects{grid-template-columns:1fr;gap:29px}
+ .geo-service .objects li{display:grid;grid-template-columns:23% 1fr;align-items:start;gap:4%}
+ .geo-service .object{width:100%;margin:1px 0 0}
+ .geo-service .objects p{margin-top:7px;line-height:1.39}
+ .geo-service .conversation p{margin-top:17px}
+ .questions{margin-top:25px}
+ .geo-service .questions summary{font-size:19px;padding:18px 33px 18px 0}
+ .geo-service .questions .answer p{padding:0 10px 16px 0}
+ .geo-service .invite{margin-top:24px}
+ .tailored{display:block;margin-top:23px}
+ .inside .tailored p{font-size:16px}
+ .tailored .personal{margin-top:3px}
+}
+@media(max-width:365px){
+ .geo-service .objects li{grid-template-columns:20% 1fr}
+ .geo-service .objects h3,.geo-service .areas h3{font-size:20px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .personal svg{transition:transform .28s ease}
+ .timeline.live .connector .ink{transition:stroke-dashoffset .64s cubic-bezier(.39,.17,.22,1)}
+ .live li:not(.linked) .connector .ink{stroke-dashoffset:1.22}
+ .live li:not(.reached) .milestone{opacity:.63;transform:scale(.88)}
+ .live .milestone{transition:opacity .55s ease,transform .69s cubic-bezier(.25,.68,.19,1)}
+ .objects .detail{transform-box:fill-box;transform-origin:center}
+ .objects.live .detail{transition:transform .74s cubic-bezier(.23,.66,.29,1)}
+ .objects.live li:not(.reached) .detail{transform:translate(5px,12px) scale(.93)}
+ .areas .symbol-meaning{transition:transform .45s var(--ease)}
+ .areas li:hover .symbol-meaning{transform:translateY(-3px)}
+}
+
+.connector{top:calc(var(--stop)*.125)}
+.route-band{container-type:inline-size}
+.vertical-map .route-band{container-name:stack}
+@container (max-width:1000px){
+  .geo-service .route{--stop:clamp(54px,13vw,73px)}
+}
+@container stack (min-width:1001px){
+  .geo-service .route{--stop:82px}
+}
+.route-band .route{--marker-gap:clamp(16px,2.4vw,36px)}
+@media(max-width:365px){.geo-service .route{--stop:45px}}
+@container (max-width:1000px){
+ .timeline li{display:grid;grid-template-columns:var(--stop) 1fr;gap:var(--marker-gap);align-items:start;text-align:left;padding:0;min-height:var(--stop)}
+ .timeline li:not(:last-child){padding-bottom:clamp(29px,3vw,48px)}
+ .station{height:var(--stop);width:var(--stop)}
+ .connector{left:calc(var(--stop)/2 - 12px);width:24px;top:calc(var(--stop) + 6px);height:calc(100% - var(--stop) - 12px)}
+ .geo-service .step-copy{margin:0}
+ .geo-service .step-copy p{margin:6px 0 0;max-width:46ch;line-height:1.4}
+}
+@container stack (min-width:1001px){
+ .timeline li{display:grid;grid-template-columns:var(--stop) 1fr;gap:var(--marker-gap);align-items:start;text-align:left;padding:0;min-height:var(--stop)}
+ .timeline li:not(:last-child){padding-bottom:clamp(29px,3vw,48px)}
+ .station{height:var(--stop);width:var(--stop)}
+ .connector{left:calc(var(--stop)/2 - 12px);width:24px;top:calc(var(--stop) + 6px);height:calc(100% - var(--stop) - 12px)}
+ .geo-service .step-copy{margin:0}
+ .geo-service .step-copy p{margin:6px 0 0;max-width:46ch;line-height:1.4}
+}
+/* Each vignette settles once. Its caption remains readable throughout. */
+@media(prefers-reduced-motion:no-preference){
+ .objects.live li:not(.reached) .result-prototype .detail{transform:translate(24px,13px)}
+ .objects.live li:not(.reached) :is(.result-release,.result-exchange) .detail{transform:translateX(15px)}
+ .objects.live li:not(.reached) :is(.result-visible,.result-analysis) .detail{transform:translateX(-22px)}
+ .objects.live li:not(.reached) .result-edit .detail{transform:translate(-12px,-17px)}
+ .objects.live li:not(.reached) :is(.result-guide,.result-plan) .detail{transform:translateY(-13px)}
+ .objects.live li:not(.reached) :is(.result-checks,.result-skills,.result-schedule) .detail{transform:scale(.62)}
+ .objects.live li:not(.reached) .result-materials .detail{transform:translate(-14px,4px) rotate(-13deg)}
+ .objects.live li:not(.reached) .result-compare .detail{transform:translateX(-11px)}
+ .live .milestone use{transition:translate .72s cubic-bezier(.27,.63,.24,1)}
+ .live li:not(.reached) .milestone use:first-child:not(:only-child){translate:-8px -6px}
+ .live li:not(.reached) .milestone use:nth-child(2){translate:7px -6px}
+ .live li:not(.reached) .milestone use:nth-child(3){translate:-6px 6px}
+ .live li:not(.reached) .milestone use:nth-child(4){translate:7px 6px}
+}
+.milestone,.object{overflow:visible}
+
+/* Two questions after related services. Retain the full tap area. */
+.geo-service .more {border-top:1px solid var(--stroke)}
+.geo-service #before .prepare {padding-block:clamp(32px,3vw,48px)}
+.geo-service #before h2 {font-size:clamp(27px,2.45vw,36px);line-height:1.13}
+.geo-service #before .conversation p {margin-top:12px;font-size:16px;max-width:39ch}
+.geo-service #before .questions summary {
+  font-size:clamp(17px,1.22vw,20px);line-height:1.3;padding:16px 31px 16px 0;min-height:48px
+}
+.geo-service #before .questions summary:after {top:calc(50% - 7px);width:10px;height:10px;right:6px}
+.geo-service #before .questions .answer p {font-size:16px;padding-bottom:16px}
+.geo-service #before .invite {margin-top:18px}
+@media(max-width:760px) {
+  .geo-service #before .prepare{padding-block:27px 32px}
+  .geo-service #before .questions {margin-top:9px}
+  .geo-service #before .questions summary {padding-block:14px}
+  .geo-service #before .questions .answer p,.geo-service #before .conversation p {font-size:15px}
+  .geo-service #before .invite{margin-top:14px}
+}

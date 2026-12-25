@@ -1,0 +1,285 @@
+<!doctype html><html id="top" lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large">
+<title>Интеграция поиска туров и бронирования для платформ | ИИМПАКТ+</title><meta name="description" content="Подключаем поставщиков, поиск и бронирование. Разрабатываем сервисы под брендом партнёра и проверяем обмен данными между системами."><link rel="preload" href="../../assets/wixmadefordisplay.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../fonts.css"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../inquiry.css"><link rel="stylesheet" href="../../polish.css"><link rel="stylesheet" href="../../inside.css"><script defer src="../../scenes.js?v=handshake1"></script><script>window.topicData={"name":"Платформа или партнёр","example":"","intro":"Расскажите о вашем продукте и роли нашей команды. Для первого разговора не нужны доступы к системам или данные клиентов.","label":"Что вы хотите обсудить?"};window.groups=[["operator", "Туроператор", "У кого заказать экскурсию для школьного класса в Пскове?", "solutions/turoperatoram/", "Туроператорам"], ["agency", "Турагентство или сеть", "Какое агентство подберёт семейный отдых с вылетом из Казани?", "solutions/turagentstvam/", "Турагентствам и сетям"], ["hotel", "Средство размещения", "В каком отеле рядом с вокзалом возможен ранний заезд?", "solutions/razmeshcheniyu/", "Средствам размещения"], ["region", "Регион или ТИЦ", "Куда поехать на три дня без машины в ноябре?", "solutions/regionam/", "Регионам и ТИЦ"], ["school", "Образование", "Где учиться гостиничному делу с практикой в отеле?", "solutions/obrazovaniyu/", "Образовательным организациям"], ["partner", "Партнёр", "Какие сервисы позволяют встроить подбор тура в своё приложение?", "solutions/partneram/", "Платформам и партнёрам"]]</script>
+<script defer src="../../inside.js"></script><script defer src="../../inquiry.js"></script><link href="../../services-refresh.css" rel="stylesheet"><script>window.serviceBriefs={"svc4-partner":{"heading":"Обсудим совместный продукт","label":"Что хотите добавить в ваш продукт?","intro":"Опишите аудиторию и задачу. Если разработка уже идёт, укажите, какую часть работы хотите нам передать.","example":"","link":"материалы"},"svc3-partner":{"heading":"Обсудим интеграцию","label":"Между какими системами нужен обмен?","intro":"Укажите, какие данные передаются и где сейчас возникают задержки или расхождения.","example":"","link":"материалы"},"svc2-partner":{"heading":"Обсудим внедрение ИИ","label":"Что помощник должен уметь в вашем продукте?","intro":"Назовите аудиторию, канал общения и действие, которое нужно проверить в пилоте.","example":"","link":"материалы"},"svc0-partner":{"heading":"Обсудим исследование","label":"Какое решение предстоит принять?","intro":"Укажите продукт, аудиторию и варианты, между которыми выбираете.","example":"","link":"материалы"},"svc1-partner":{"heading":"Обсудим GEO-замер","label":"Какой сервис хотите проверить?","intro":"Укажите название, сайт и аудиторию, для которой особенно важна видимость.","example":"","link":"сайт"},"svc5-partner":{"heading":"Обсудим обучение","label":"Кого и к чему нужно подготовить?","intro":"Опишите роли участников и функцию или процесс, с которыми они будут работать.","example":"","link":"материалы"}}</script><link rel="stylesheet" href="../../journey.css"><script defer src="../../journey.js"></script><style>
+     .inside.a5 .opening{padding-bottom:clamp(68px,5.25vw,80px)}
+     .inside.a5 .flow-toggle{bottom:-41px;right:-5px}
+     .a5 .offer-heading .reflink{padding-right:5px}
+     .inside.a5 h1{font-size:clamp(36px,4.7vw,72px);letter-spacing:-.05em}
+     .a5 .proof .pilot-title{font-size:clamp(23px,2.1vw,32px);line-height:1.13;color:var(--ink);font-weight:490;letter-spacing:-.04em;text-wrap:balance}
+     .a5 .proof .pilot-label{color:var(--blue)}
+     .a5 .proof>div{gap:14px}
+     .a5 .proof p{font-size:clamp(18px,1.45vw,22px);line-height:1.42;letter-spacing:-.02em;color:var(--quiet);max-width:45ch}
+     .a5 .proof{gap:4%;grid-template-columns:37% 1fr auto}
+     .a5 .proof .pilot-action{display:block;color:#2e54c2;font-size:16px;margin-top:12px}
+     @media(max-width:760px){
+       .inside.a5 .opening{padding-bottom:56px}
+       .inside.a5 .flow-toggle{bottom:-39px;right:-8px}
+       .inside.a5 h1{font-size:clamp(34px,10.4vw,54px)}
+       .a5 .proof{grid-template-columns:1fr 32px;gap:16px}
+       .a5 .proof .arr{align-self:center}
+       .a5 .proof p{font-size:17px}
+       .a5 .proof>div{gap:10px}
+       .a5 .round-mark span{line-height:1.16}
+     }
+    </style><link href="../../review.css" rel="stylesheet"><link rel="stylesheet" href="../../common.css">
+<link rel="stylesheet" href="../../materials/reading.css"><!-- corporate-meta -->
+<link rel="canonical" href="https://aimpactplus.ru/solutions/partneram/">
+<meta property="og:url" content="https://aimpactplus.ru/solutions/partneram/">
+<link rel="alternate" type="application/rss+xml" title="Статьи и новости ИИМПАКТ+" href="https://aimpactplus.ru/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Интеграция поиска туров и бронирования для платформ | ИИМПАКТ+">
+<meta property="og:description" content="Подключаем поставщиков, поиск и бронирование. Разрабатываем сервисы под брендом партнёра и проверяем обмен данными между системами.">
+<meta property="og:site_name" content="ИИМПАКТ+">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aimpactplus.ru/#organization","@type":"Organization","name":"ИИМПАКТ+","alternateName":"AIMPACT+","legalName":"ООО «ИИМПАКТ ПЛЮС»","url":"https://aimpactplus.ru/","logo":"https://aimpactplus.ru/assets/rebro-packed.svg","taxID":"9705243471"},{"@type":"WebPage","@id":"https://aimpactplus.ru/solutions/partneram/#page","name":"Интеграция поиска туров и бронирования для платформ | ИИМПАКТ+","url":"https://aimpactplus.ru/solutions/partneram/","description":"Подключаем поставщиков, поиск и бронирование. Разрабатываем сервисы под брендом партнёра и проверяем обмен данными между системами.","inLanguage":"ru-RU","isPartOf":{"@id":"https://aimpactplus.ru/#website"},"publisher":{"@id":"https://aimpactplus.ru/#organization"},"audience":{"@type":"Audience","audienceType":"Платформы и партнёры"}}]}</script>
+<link rel="icon" type="image/svg+xml" href="../../assets/rebro-packed.svg">
+<!-- /corporate-meta --><meta name="papers" content="525c71713a1077a58da6d7632fd2cde044a18ce81dd2361076a18fa3105da46e"></head>
+<body class="inside segment a5" data-root="../../" data-topic="partner" data-audience="partner">
+<a class="skip" href="#content">К содержанию</a><svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+<g id="form-block"><path d="M-50-50H50V50H-50z"/></g>
+<g id="form-disk"><circle r="50"/></g>
+<g id="form-arc"><path d="M-50 50A100 100 0 0 1 50-50v38a62 62 0 0 0-62 62Z"/></g>
+<g id="form-cap"><path d="M-50-50H50V0a50 50 0 0 1-100 0Z"/></g>
+<g id="form-sail"><path d="M-50 50V-50A100 100 0 0 1 50 50Z"/></g>
+<g id="form-wedge"><path d="m-50 50 100-100V50Z"/></g>
+<g id="form-rake"><path d="M-50-50h24l-24 24zm0 48 48-48h24l-72 72zm0 48 96-96h4v20L-30 50h-20zm44 4L50-6v24L18 50z"/></g>
+<g id="form-step"><path d="M-50 50V17h34v-34h33v-33h33V50Z"/></g>
+<g id="form-orbit"><circle r="50" fill="#365ED0"/><g id="cuff-mark" transform="translate(-29 -16) scale(.3)"><path fill="#ffffff" d="M5 108V28Q5 6 27 6H49V48L75 6H106V48L133 6H155V86Q155 108 133 108H111V66L84 108H52V66L26 108Z"/><path fill="#ffffff" transform="translate(185 8) scale(0.43)" d="M-16-50H16V-16H50V5Q50 16 39 16H16V50H-16V16H-50V-5Q-50-16-39-16H-16Z"/></g></g>
+</defs></svg><header><div class="bar"><a href="../../" class="brand brand-full" aria-label="ИИМПАКТ+, главная"><img class="word-logo" src="../../assets/rebro-word-soft.svg" width="686" height="114" alt="ИИМПАКТ+"><img class="symbol" src="../../assets/rebro-icon-color.svg" width="212" height="133" alt=""></a>
+<button type="button" class="nav-toggle" aria-label="Разделы сайта" aria-expanded="false" aria-controls="sections" hidden></button>
+<nav id="sections" aria-label="Разделы"><a href="../../#profiles" aria-current="page">Для кого</a><a href="../../services/">Услуги</a><a href="../../#achievements">Достижения</a><a href="../../about/">О компании</a><a href="../../education/">Обучение</a><a class="contact-link" href="../../contact/">Контакты</a></nav>
+<a class="button" href="#contact-local" data-entry="header">Обсудить задачу</a></div></header>
+<main id="content"><section class="opening container">
+ <div class="heading"><a class="return" href="../../#profiles"><svg class="arr left" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg>Для вашей организации</a>
+ <h1>Платформам<br> <span>и партнёрам</span></h1><p>Встраиваем поиск и бронирование в ваш продукт, подключаем поставщиков и проектируем совместные сервисы под вашим брендом.</p>
+ <div class="calls"><a class="ask" href="#contact-local"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить задачу</a><a class="jump" href="#services">К услугам<svg class="arr down" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div></div>
+ <div class="artwork"><svg class="scenery s5" data-scene="5" aria-hidden="true" focusable="false" viewBox="-4 0 608 402">
+    <defs>
+      <clipPath id="window-5"><rect x="0" y="12" width="600" height="378" rx="30"/></clipPath>
+      <path id="tile-5" d="M0 0H43A43 43 0 0 1 0 43Z"/>
+      <path id="arc-5" d="M0 0H43A43 43 0 0 1 0 43V26A26 26 0 0 0 26 0Z"/>
+      <g id="bars-5" fill="#9cb1d7"><path d="M0 0H11L0 11ZM0 21L21 0H32L0 32ZM0 42L42 0H43V10L10 43H0ZM21 43L43 21V32L32 43Z"/></g>
+    </defs>
+    <g clip-path="url(#window-5)">
+      <circle cx="300" cy="205" r="180" fill="#f1f5fc"/>
+      <g class="joint-tiles">
+        <g class="piece-a"><use href="#arc-5" transform="translate(230 77) rotate(180)" fill="#b7c8e5"/></g>
+        <g class="piece-b"><circle cx="293" cy="62" r="14" fill="#5073d3"/></g>
+        <g class="piece-c"><use href="#bars-5" transform="translate(369 48)"/></g>
+        <g class="piece-d"><use href="#tile-5" transform="translate(91 303)" fill="#ccdaee"/></g>
+        <g class="piece-e"><use href="#arc-5" transform="translate(474 333) rotate(-90)" fill="#9db6dc"/></g>
+      </g>
+      <g class="handshake">
+        <path fill="#7998cf" d="M391 152L475 129L500 213L405 240L316 262L261 286L193 251L299 162Z"/>
+        <path fill="#c1d3f0" d="M131 122L197 143Q211 148 228 143L255 136Q273 131 290 140L328 158L413 229C433 246 411 271 394 257C410 274 387 295 370 282C380 298 359 315 342 302C349 317 332 332 316 322L274 294L191 264L108 226Z"/>
+        <path d="M395 258L352 223M370 282L331 250M342 302L313 278" stroke="#edf4ff" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path fill="#a6bee4" d="M249 183Q244 194 255 204Q272 223 305 201L325 182L312 169Z"/>
+        <path fill="#88a6d9" d="M459 122L402 140Q390 144 374 138L333 129Q312 125 294 140L249 179Q242 185 249 194C261 209 281 208 299 195L320 176L408 228L486 218Z"/>
+        <g transform="translate(193 247) rotate(39)" fill="#88a6d9" stroke="#f0f5ff" stroke-width="3.5">
+          <rect x="-16" y="-24" width="32" height="51" rx="16"/>
+          <rect x="16" y="-35" width="32" height="65" rx="16"/>
+          <rect x="48" y="-33" width="32" height="63" rx="16"/>
+          <rect x="80" y="-23" width="32" height="49" rx="16"/>
+        </g>
+        <g class="left-wrist" transform="rotate(24 147 187)">
+         <path d="M109 120H169Q175 120 175 126V248Q175 254 169 254H109Z" fill="#f7faff"/>
+         <path d="M-110 108H141Q147 108 147 114V260Q147 266 141 266H-110Z" fill="#365ed0"/>
+         <path d="M-110 220H147V260Q147 266 141 266H-110Z" fill="#2b50bd"/>
+         <use href="#cuff-mark" transform="translate(98 184) scale(.91)"/>
+        </g>
+        <g class="right-wrist" transform="rotate(-24 453 187)">
+         <path d="M491 120H431Q425 120 425 126V248Q425 254 431 254H491Z" fill="#f7faff"/>
+         <path d="M710 108H459Q453 108 453 114V260Q453 266 459 266H710Z" fill="#6383bf"/>
+         <path d="M710 220H453V260Q453 266 459 266H710Z" fill="#4c70af"/>
+         <g fill="#ccdcf7"><circle cx="484" cy="241" r="7"/><circle cx="509" cy="241" r="7"/></g>
+        </g>
+      </g>
+    </g></svg><button class="flow-toggle" type="button" aria-label="Приостановить анимацию" title="Приостановить анимацию" hidden><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" stroke="currentColor" stroke-opacity=".32" fill="none"/><path class="stop" fill="currentColor" d="M10 9h2v8h-2zm4 0h2v8h-2z"/><path class="play" fill="currentColor" d="M10.5 8.5l7.5 4.5-7.5 4.5z"/></svg></button></div>
+ </section>
+ <section class="directory container" id="services"><div class="offer-heading"><h2>Чем можем помочь</h2><a class="reflink" href="../../services/">Сравнить услуги <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div><div class="offering-grid"><a class="offering" href="../../services/razrabotka-i-integratsii/#for=partner" data-panel="svc4-partner">
+    <svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-sail" fill="#365ed0" transform="translate(54 54) rotate(360)"/></g><g class="mark-piece"><use href="#form-block" fill="#bccbe1" transform="translate(158 54) rotate(450)"/></g><g class="mark-piece"><use href="#form-rake" fill="#94aacf" transform="translate(54 158) rotate(540)"/></g><g class="mark-piece"><use href="#form-wedge" fill="#d4deed" transform="translate(158 158) rotate(630)"/></g></svg><span class="card-chevron" aria-hidden="true"></span>
+    <h3>Цифровые продукты</h3><p>Сервисы под вашим брендом, модули поиска и кабинеты поставщиков</p>
+  </a><a class="offering" href="../../services/avtomatizatsiya/#for=partner" data-panel="svc3-partner">
+    <svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-cap" fill="#d4deed" transform="translate(54 54) rotate(270)"/></g><g class="mark-piece"><use href="#form-arc" fill="#365ed0" transform="translate(158 54) rotate(360)"/></g><g class="mark-piece"><use href="#form-arc" fill="#bccbe1" transform="translate(54 158) rotate(450)"/></g><g class="mark-piece"><use href="#form-cap" fill="#94aacf" transform="translate(158 158) rotate(540)"/></g></svg><span class="card-chevron" aria-hidden="true"></span>
+    <h3>Автоматизация процессов</h3><p>Обмен заказами, синхронизация справочников и сверка расчётов</p>
+  </a><a class="offering" href="../../services/vnedrenie-ii/#for=partner" data-panel="svc2-partner">
+    <svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-arc" fill="#94aacf" transform="translate(54 54) rotate(180)"/></g><g class="mark-piece"><use href="#form-sail" fill="#d4deed" transform="translate(158 54) rotate(270)"/></g><g class="mark-piece"><use href="#form-disk" fill="#365ed0" transform="translate(54 158) rotate(360)"/></g><g class="mark-piece"><use href="#form-block" fill="#bccbe1" transform="translate(158 158) rotate(450)"/></g></svg><span class="card-chevron" aria-hidden="true"></span>
+    <h3>Внедрение ИИ</h3><p>Поиск на естественном языке и ИИ‑помощники для клиентов и поддержки</p>
+  </a><a class="offering" href="../../services/issledovaniya/#for=partner" data-panel="svc0-partner">
+    <svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-step" fill="#365ed0" transform="translate(54 54) rotate(0)"/></g><g class="mark-piece"><use href="#form-disk" fill="#bccbe1" transform="translate(158 54) rotate(90)"/></g><g class="mark-piece"><use href="#form-wedge" fill="#94aacf" transform="translate(54 158) rotate(180)"/></g><g class="mark-piece"><use href="#form-cap" fill="#d4deed" transform="translate(158 158) rotate(270)"/></g></svg><span class="card-chevron" aria-hidden="true"></span>
+    <h3>Исследования и консалтинг</h3><p>Проверка спроса, экономика продукта и выбор формата сотрудничества</p>
+  </a><a class="offering" href="../../services/vidimost-v-ii/#for=partner" data-panel="svc1-partner">
+    <svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-cap" fill="#bccbe1" transform="translate(54 54) rotate(90)"/></g><g class="mark-piece"><use href="#form-disk" fill="#94aacf" transform="translate(158 54) rotate(180)"/></g><g class="mark-piece"><use href="#form-arc" fill="#d4deed" transform="translate(54 158) rotate(270)"/></g><g class="mark-piece"><use href="#form-rake" fill="#365ed0" transform="translate(158 158) rotate(360)"/></g></svg><span class="card-chevron" aria-hidden="true"></span>
+    <h3>Видимость в нейросетях</h3><p>Как нейросети описывают платформу, её функции и способы подключения</p>
+  </a><a class="offering" href="../../education/#for=partner" data-panel="svc5-partner">
+    <svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-block" fill="#bccbe1" transform="translate(54 54) rotate(450)"/></g><g class="mark-piece"><use href="#form-rake" fill="#94aacf" transform="translate(158 54) rotate(540)"/></g><g class="mark-piece"><use href="#form-cap" fill="#d4deed" transform="translate(54 158) rotate(630)"/></g><g class="mark-piece"><use href="#form-sail" fill="#365ed0" transform="translate(158 158) rotate(720)"/></g></svg><span class="card-chevron" aria-hidden="true"></span>
+    <h3>Обучение команд</h3><p>Практикумы по ИИ для продуктовых команд, поддержки и партнёрской сети</p>
+  </a></div><dialog class="service-info" id="svc4-partner" aria-labelledby="title-4" data-example="">
+   <div class="info-wrap">
+    <div class="info-top"><div class="round-mark"><svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-sail" fill="#365ed0" transform="translate(54 54) rotate(360)"/></g><g class="mark-piece"><use href="#form-block" fill="#bccbe1" transform="translate(158 54) rotate(450)"/></g><g class="mark-piece"><use href="#form-rake" fill="#94aacf" transform="translate(54 158) rotate(540)"/></g><g class="mark-piece"><use href="#form-wedge" fill="#d4deed" transform="translate(158 158) rotate(630)"/></g></svg><span>Платформам и партнёрам</span></div>
+     <button type="button" class="dialog-close" aria-label="Закрыть описание услуги"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <h2 id="title-4" tabindex="-1" autofocus>Цифровые продукты</h2><p>Проектируем и разрабатываем туристические сервисы вместе с вашей командой. Можем взять на себя отдельную функцию, интеграцию или весь путь пользователя до бронирования.</p><ul class="capabilities"><li>Поиск и бронирование в вашем приложении</li><li>Модули под брендом партнёра</li><li>Кабинеты для поставщиков и агентств</li><li>Среда для проверки новых подключений</li></ul><div class="info-actions"><a class="ask" href="#contact-svc4-partner"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить продукт</a><a class="reflink" href="../../services/razrabotka-i-integratsii/#for=partner">Подробнее об услуге <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div>
+   </div>
+  </dialog><dialog class="service-info" id="svc3-partner" aria-labelledby="title-3" data-example="">
+   <div class="info-wrap">
+    <div class="info-top"><div class="round-mark"><svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-cap" fill="#d4deed" transform="translate(54 54) rotate(270)"/></g><g class="mark-piece"><use href="#form-arc" fill="#365ed0" transform="translate(158 54) rotate(360)"/></g><g class="mark-piece"><use href="#form-arc" fill="#bccbe1" transform="translate(54 158) rotate(450)"/></g><g class="mark-piece"><use href="#form-cap" fill="#94aacf" transform="translate(158 158) rotate(540)"/></g></svg><span>Платформам и партнёрам</span></div>
+     <button type="button" class="dialog-close" aria-label="Закрыть описание услуги"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <h2 id="title-3" tabindex="-1" autofocus>Автоматизация процессов</h2><p>Связываем системы платформы и её партнёров. Настраиваем передачу изменений и выводим расхождения, которые требуют решения сотрудника.</p><ul class="capabilities"><li>Подключение новых поставщиков</li><li>Сверка статусов бронирования</li><li>Поиск дублей в каталогах</li><li>Проверка начислений и комиссий</li></ul><div class="info-actions"><a class="ask" href="#contact-svc3-partner"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить процесс</a><a class="reflink" href="../../services/avtomatizatsiya/#for=partner">Подробнее об услуге <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div>
+   </div>
+  </dialog><dialog class="service-info" id="svc2-partner" aria-labelledby="title-2" data-example="">
+   <div class="info-wrap">
+    <div class="info-top"><div class="round-mark"><svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-arc" fill="#94aacf" transform="translate(54 54) rotate(180)"/></g><g class="mark-piece"><use href="#form-sail" fill="#d4deed" transform="translate(158 54) rotate(270)"/></g><g class="mark-piece"><use href="#form-disk" fill="#365ed0" transform="translate(54 158) rotate(360)"/></g><g class="mark-piece"><use href="#form-block" fill="#bccbe1" transform="translate(158 158) rotate(450)"/></g></svg><span>Платформам и партнёрам</span></div>
+     <button type="button" class="dialog-close" aria-label="Закрыть описание услуги"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <h2 id="title-2" tabindex="-1" autofocus>Внедрение ИИ</h2><p>Встраиваем в продукт голосовых и текстовых помощников. Подключаем их к поиску, справочникам и базе знаний с учётом доступных пользователю действий.</p><ul class="capabilities"><li>Подбор предложений в диалоге</li><li>Голосовые и текстовые консультации</li><li>Подсказки службе поддержки</li><li>Передача обращения вместе с историей</li></ul><div class="info-actions"><a class="ask" href="#contact-svc2-partner"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить внедрение</a><a class="reflink" href="../../services/vnedrenie-ii/#for=partner">Подробнее об услуге <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div>
+   </div>
+  </dialog><dialog class="service-info" id="svc0-partner" aria-labelledby="title-0" data-example="">
+   <div class="info-wrap">
+    <div class="info-top"><div class="round-mark"><svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-step" fill="#365ed0" transform="translate(54 54) rotate(0)"/></g><g class="mark-piece"><use href="#form-disk" fill="#bccbe1" transform="translate(158 54) rotate(90)"/></g><g class="mark-piece"><use href="#form-wedge" fill="#94aacf" transform="translate(54 158) rotate(180)"/></g><g class="mark-piece"><use href="#form-cap" fill="#d4deed" transform="translate(158 158) rotate(270)"/></g></svg><span>Платформам и партнёрам</span></div>
+     <button type="button" class="dialog-close" aria-label="Закрыть описание услуги"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <h2 id="title-0" tabindex="-1" autofocus>Исследования и консалтинг</h2><p>Помогаем решить, какую функцию запускать вместе. Проверяем интерес пользователей и считаем, при каких условиях подключение окупится для каждой стороны.</p><ul class="capabilities"><li>Анализ рынка и запросов пользователей</li><li>Проверка продуктовой гипотезы</li><li>Сравнение готового решения и разработки</li><li>Экономика совместного запуска</li></ul><div class="info-actions"><a class="ask" href="#contact-svc0-partner"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить исследование</a><a class="reflink" href="../../services/issledovaniya/#for=partner">Подробнее об услуге <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div>
+   </div>
+  </dialog><dialog class="service-info" id="svc1-partner" aria-labelledby="title-1" data-example="">
+   <div class="info-wrap">
+    <div class="info-top"><div class="round-mark"><svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-cap" fill="#bccbe1" transform="translate(54 54) rotate(90)"/></g><g class="mark-piece"><use href="#form-disk" fill="#94aacf" transform="translate(158 54) rotate(180)"/></g><g class="mark-piece"><use href="#form-arc" fill="#d4deed" transform="translate(54 158) rotate(270)"/></g><g class="mark-piece"><use href="#form-rake" fill="#365ed0" transform="translate(158 158) rotate(360)"/></g></svg><span>Платформам и партнёрам</span></div>
+     <button type="button" class="dialog-close" aria-label="Закрыть описание услуги"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <h2 id="title-1" tabindex="-1" autofocus>Видимость в нейросетях</h2><p>Проверяем, в каких ответах ИИ рекомендует ваш сервис и куда ведут ссылки. Сверяем описания функций с тем, что действительно доступно пользователям и партнёрам.</p><ul class="capabilities"><li>Рекомендации платформы и альтернатив</li><li>Точность описания возможностей</li><li>Ссылки на продукт и документацию</li><li>Повторный GEO-замер после правок</li></ul><div class="info-actions"><a class="ask" href="#contact-svc1-partner"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить GEO-замер</a><a class="reflink" href="../../services/vidimost-v-ii/#for=partner">Подробнее об услуге <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div>
+   </div>
+  </dialog><dialog class="service-info" id="svc5-partner" aria-labelledby="title-5" data-example="">
+   <div class="info-wrap">
+    <div class="info-top"><div class="round-mark"><svg class="glyph card-mark" viewBox="0 0 212 212" aria-hidden="true" focusable="false"><circle class="mark-base" cx="106" cy="106" r="96" fill="#e2e8f2"/><g class="mark-piece"><use href="#form-block" fill="#bccbe1" transform="translate(54 54) rotate(450)"/></g><g class="mark-piece"><use href="#form-rake" fill="#94aacf" transform="translate(158 54) rotate(540)"/></g><g class="mark-piece"><use href="#form-cap" fill="#d4deed" transform="translate(54 158) rotate(630)"/></g><g class="mark-piece"><use href="#form-sail" fill="#365ed0" transform="translate(158 158) rotate(720)"/></g></svg><span>Платформам и партнёрам</span></div>
+     <button type="button" class="dialog-close" aria-label="Закрыть описание услуги"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+    </div>
+    <h2 id="title-5" tabindex="-1" autofocus>Обучение команд</h2><p>Готовим сотрудников к работе с новыми функциями. Вместе разбираем решения, которые можно доверить ИИ, и ситуации, где требуется проверка специалиста.</p><ul class="capabilities"><li>Мастерские для продуктовых команд</li><li>Практикумы службы поддержки</li><li>Обучение новых партнёров</li><li>Подготовка внутренних наставников</li></ul><div class="info-actions"><a class="ask" href="#contact-svc5-partner"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить обучение</a><a class="reflink" href="../../education/#for=partner">Подробнее об услуге <svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div>
+   </div>
+  </dialog><div class="tailored"><p>Задача выходит за рамки одной услуги?</p><a class="personal" href="#contact-partner">Индивидуальный запрос</a></div></section>
+ <div class="container proof-wrap"><a class="proof" href="../../projects/obmen/#for=partner"><div><span class="pilot-label">Интерактивный пример</span><strong class="pilot-title">Одна бронь, два подтверждения</strong></div><p>Проверьте, как платформа и поставщик обмениваются данными, если сообщение пришло дважды, опоздало или потерялось.<span class="pilot-action">Проверить обмен</span></p><svg class="arr right" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12H21M13 4l8 8-8 8"/></svg></a></div><!-- reading --><a class="reading-link container" href="../../materials/povtor-broni/"><span>Практикум</span><strong>Как распознать повторное подтверждение брони</strong><span aria-hidden="true">→</span></a><!-- /reading --><section class="closing container"><svg viewBox="0 0 212 212" aria-hidden="true"><use href="#form-orbit" transform="translate(106 106) scale(2)"/></svg><h2>Обсудим вашу задачу</h2><p>Что хотите запустить вместе? Обсудим, что возьмёт на себя каждая команда и как проверить результат на первом этапе.</p><a class="ask" href="#contact-local"><img width="212" height="133" alt="" src="../../assets/rebro-icon-color.svg">Обсудить задачу</a></section></main><footer class="site-footer directory" id="footer">
+  <div class="directory-main">
+    <div class="directory-card">
+      <a class="directory-logo" aria-label="ИИМПАКТ+, главная" href="../../"><img src="../../assets/rebro-word-soft.svg" width="686" height="114" alt="ИИМПАКТ+"></a>
+      <a class="reach" href="tel:+79637997977">+7 (963) 799-79-77</a>
+      <a class="reach" href="mailto:office@aimpact.ru">office@aimpact.ru</a>
+    </div>
+    <nav class="directory-links" aria-label="Навигация в подвале">
+      <div>
+        <a href="../../#profiles">Для кого</a>
+        <a href="../../services/">Услуги</a>
+        <a href="../../education/">Обучение</a>
+        <a href="../../#practice">Кейсы</a>
+      </div>
+      <div>
+        <a href="../../about/">О компании</a>
+        <a href="../../#achievements">Наши проекты</a>
+        <a href="../../#voices">О нас говорят</a>
+        <a href="../../#events">Мероприятия</a>
+        <a class="library-link" href="../../materials/">Статьи и новости</a>
+      </div>
+    </nav>
+    <div class="directory-touch">
+      <a class="to-contacts" href="../../contact/">Контакты</a>
+      <a class="directory-cta" href="#contact-local" data-entry="footer">Обсудить задачу <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="directory-end">
+    <span class="directory-name">© ООО «ИИМПАКТ ПЛЮС»</span>
+    <a href="../../privacy/">Политика обработки данных</a>
+    <a href="../../consent/">Согласие на обработку данных</a>
+    <a class="to-top" href="#top">В начало <span aria-hidden="true">↑</span></a>
+  </div>
+</footer>
+<section hidden class="inquiry" id="contact" aria-labelledby="contact-title">
+  <span class="entry-anchor" aria-hidden="true" id="contact-operator"></span><span class="entry-anchor" aria-hidden="true" id="contact-agency"></span><span class="entry-anchor" aria-hidden="true" id="contact-hotel"></span><span class="entry-anchor" aria-hidden="true" id="contact-region"></span><span class="entry-anchor" aria-hidden="true" id="contact-school"></span><span class="entry-anchor" aria-hidden="true" id="contact-partner"></span><span class="entry-anchor" aria-hidden="true" id="contact-training"></span><span class="entry-anchor" aria-hidden="true" id="contact-navilet"></span><span class="entry-anchor" aria-hidden="true" id="contact-portal"></span><span class="entry-anchor" aria-hidden="true" id="contact-working-group"></span>
+  <div class="inquiry-inner">
+    <div class="inquiry-intro">
+      
+      <h2 id="contact-title" tabindex="-1">Обсудим вашу задачу</h2>
+    </div>
+    <div class="inquiry-body">
+      <form class="brief" method="post" action="/api/inquiries" novalidate hidden>
+        <div class="topic" hidden><span></span><button type="button" aria-label="Убрать выбранную тему">×</button></div>
+        <div class="field">
+          <label for="request" id="request-label">Что хотите запустить или изменить?</label>
+          <textarea id="request" name="message" rows="3" maxlength="1600" required aria-describedby="message-error"></textarea>
+          <p class="issue" id="message-error" hidden></p>
+        </div>
+        <button type="button" class="attach" aria-expanded="false" aria-controls="brief-extra">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><path d="M20 11 11 20a6 6 0 0 1-8-9l9-9a4.2 4.2 0 1 1 6 6L9 17a2.1 2.1 0 0 1-3-3l8-8"/></svg>
+          <span>Добавить ссылку на материалы</span>
+        </button>
+        <div class="field" id="brief-extra" hidden>
+          <label for="brief-url">Ссылка на документ</label>
+          <input id="brief-url" name="brief" type="url" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="1200" aria-describedby="brief-error" placeholder="https://…" disabled>
+          <p class="issue" id="brief-error" hidden></p>
+        </div>
+        <fieldset class="method">
+          <legend>Как с вами связаться?</legend>
+          <div class="channels">
+            <label><input type="radio" name="channel" value="email" checked><span>Почта</span></label>
+            <label><input type="radio" name="channel" value="phone"><span>Телефон</span></label>
+          </div>
+          <label class="sr-only" for="reply">Электронная почта</label>
+          <input id="reply" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="name@company.ru" aria-describedby="reply-error" required>
+          <label class="sr-only" for="phone">Номер телефона</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="40" placeholder="+7 900 000-00-00" aria-describedby="reply-error" required disabled hidden>
+          <p class="issue" id="reply-error" hidden></p>
+        </fieldset>
+        <div class="consent-row">
+          <input type="checkbox" name="consent" id="consent" required autocomplete="off" aria-describedby="consent-error">
+          <div class="consent-copy">
+            <label for="consent">Даю согласие на обработку персональных данных</label>
+            <div class="paper-links">
+              <a class="privacy-link" data-paper="consent" href="../../consent/" target="_blank" rel="noopener">Текст согласия</a>
+              <a data-paper="privacy" href="../../privacy/" target="_blank" rel="noopener" aria-label="Политика обработки персональных данных">Политика<span> обработки данных</span></a>
+            </div>
+          </div>
+        </div>
+
+        <p class="issue" id="consent-error" hidden></p>
+        <p class="issue network" hidden role="alert"></p>
+        <div class="send-line">
+          <button type="submit" class="button"><span>Отправить заявку</span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10H17M11 4l6 6-6 6"/></svg></button>
+        </div>
+        <span class="sr-only" role="status"></span>
+      </form>
+      <div class="received" hidden>
+        <svg viewBox="0 0 52 52" width="52" height="52" aria-hidden="true"><circle cx="26" cy="26" r="26" fill="#365ED0"/><path d="m15 26 7 7 15-15" stroke="white" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3 tabindex="-1">Заявка принята</h3>
+        <p class="reference"></p>
+        <p>Мы свяжемся с вами по указанному контакту.</p>
+        <button type="button" class="sample-link" data-new>Заполнить ещё раз <span aria-hidden="true">→</span></button>
+      </div>
+      <noscript>Для отправки заявки включите JavaScript в браузере.</noscript>
+    </div>
+  </div>
+</section>
+<dialog id="data-details" aria-labelledby="data-title" class="paper-reader">
+  <div class="reader-head">
+    <h2 id="data-title" tabindex="-1" autofocus>Данные заявки</h2>
+    <button class="dialog-close" type="button" aria-label="Закрыть документ">×</button>
+  </div>
+  <div class="reader-content">
+    <p class="reader-status" role="status"></p>
+    <div class="reader-body"></div>
+    <div class="reader-actions">
+      <button type="button" class="back-to-form">К заявке</button>
+      <a target="_blank" rel="noopener">Открыть в новой вкладке <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</dialog>
+<script>
+   const pick=new URLSearchParams(location.search).get('card');
+   const keys=['research','geo','ai','process','product','training'];
+   if(keys.includes(pick))window.addEventListener('load',()=>{
+     const a=document.querySelector('[data-panel="svc'+keys.indexOf(pick)+'-partner"]');
+     if(!a)return;
+     const u=new URL(location.href);u.searchParams.delete('card');u.hash='services';history.replaceState(null,'',u);
+     a.scrollIntoView({behavior:'instant',block:'end'});a.click()
+   },{once:true});
+ </script></body></html>

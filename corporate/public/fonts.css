@@ -1,0 +1,11 @@
+@font-face {font-family:'IBM Plex Sans'; src:url(assets/ibmplexsans.ttf) format('truetype'); font-weight:100 700; font-display:swap}
+@font-face {font-family:'Wix Madefor Display'; src:url(assets/wixmadefordisplay.woff2) format('woff2'); font-weight:400 800; font-display:swap}
+@font-face {font-family:Commissioner; src:url(assets/commissioner.woff2) format('woff2'); font-weight:100 900; font-display:swap}
+@font-face {font-family:Inter; src:url(assets/inter.woff2) format('woff2'); font-weight:100 900; font-display:swap}
+@font-face {font-family:'PT Sans'; src:url(assets/ptsans.ttf) format('truetype'); font-weight:400; font-display:swap}
+@font-face {font-family:'PT Sans'; src:url(assets/ptsans-bold.ttf) format('truetype'); font-weight:700; font-display:swap}
+:root,[data-font=wixmadefordisplay] {--family:'Wix Madefor Display',Arial,sans-serif; --heading-weight:480; --tracking:-.047em}
+[data-font=ibmplexsans] {--family:'IBM Plex Sans',Arial,sans-serif; --heading-weight:450; --tracking:-.041em}
+[data-font=commissioner] {--family:Commissioner,Arial,sans-serif; --heading-weight:460; --tracking:-.04em}
+[data-font=inter] {--family:Inter,Arial,sans-serif; --heading-weight:480; --tracking:-.05em}
+[data-font=ptsans] {--family:'PT Sans',Arial,sans-serif; --heading-weight:400; --tracking:-.036em}

@@ -1,0 +1,28 @@
+.inside .reading-link {
+  display:grid;
+  grid-template-columns:34% 1fr auto;
+  gap:7%;
+  align-items:center;
+  padding:clamp(20px,2.1vw,32px) 0;
+  color:var(--ink);
+  line-height:1.28;
+  font-size:clamp(18px,1.55vw,24px);
+}
+.segment .reading-link {border-bottom:1px solid var(--stroke)}
+.inside .reading-link strong {font-weight:480;letter-spacing:-.025em;text-wrap:pretty}
+.inside .reading-link span:first-child {font-size:14px;color:var(--quiet)}
+.inside .reading-link span:last-child {color:var(--blue);font-size:26px}
+.inside .reading-link:is(:hover,:focus-visible) strong {color:var(--blue)}
+/* A service URL is shared. Only suggest a guide after the visitor selects a segment. */
+.inside .reading-link[data-for] {display:none}
+[data-audience="agency"] .reading-link[data-for="agency"],
+[data-audience="operator"] .reading-link[data-for="operator"],
+[data-audience="hotel"] .reading-link[data-for="hotel"],
+[data-audience="region"] .reading-link[data-for="region"],
+[data-audience="school"] .reading-link[data-for="school"],
+[data-audience="partner"] .reading-link[data-for="partner"] {display:grid}
+@media(max-width:760px) {
+  .inside .reading-link {grid-template-columns:1fr 28px;gap:8px 14px}
+  .inside .reading-link span:first-child {grid-column:1/-1}
+  .inside .reading-link span:last-child {justify-self:end}
+}

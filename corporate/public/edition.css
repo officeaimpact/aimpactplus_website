@@ -1,0 +1,177 @@
+/* Редакция для просмотра. Компактные карточки с сохранением общего ритма. */
+.folio .traveler{gap:clamp(44px,7vw,114px);grid-template-columns:1.04fr .96fr}
+.traveler-copy h2{max-width:14ch}
+.traveler-copy p{max-width:42ch}
+.travel-links{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-top:24px}
+.travel-links a{margin:0;font-size:clamp(15px,1.14vw,18px)}
+.travel-links a:last-child{border-bottom:1px solid #d2ddf3}
+.travel-links a:hover{color:#1a3e99}
+.route-series{position:relative;min-width:0}
+.route-picture{display:block;position:relative;isolation:isolate;border-radius:6px 6px 42px 6px;overflow:hidden;background:#d5e0ef}
+.route-picture:focus-visible{outline-offset:-4px;outline-color:white}
+.route-picture img{display:block;width:100%;aspect-ratio:1.66;object-fit:cover;object-position:50% 45%;user-select:none;-webkit-user-drag:none}
+.route-picture:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(9,24,46,.12) 48%,rgba(10,25,48,.85));z-index:1}
+.route-picture>div{position:absolute;z-index:2;bottom:0;padding:5.5%;color:white;left:0;right:0}
+.route-picture>div>span{display:block;font-size:clamp(14px,1.15vw,19px);margin-bottom:6px}
+.folio .route-picture h3{display:flex;align-items:center;justify-content:space-between;font-size:clamp(25px,2.4vw,40px);gap:10px;font-weight:510}
+.route-picture h3 span{font-size:.77em;line-height:1;margin-right:2%}
+.mini-trip{list-style:none;display:flex;flex-wrap:nowrap;align-items:baseline;gap:6%;margin:0}
+.folio .trip .mini-trip{margin-top:24px}
+.mini-trip li{flex:1;font-size:clamp(15px,1.22vw,20px);line-height:1.22;letter-spacing:-.02em}
+.mini-trip span{display:block;font-size:14px;color:var(--blue);margin-bottom:6px}
+.trip .byline{font-size:12px;color:#596b84;max-width:calc(100% - 162px);margin:28px 0 14px;min-height:28px}
+.trip .byline a:focus-visible{outline-offset:0}
+.route-series .leaf-controls{position:absolute;bottom:6px;right:0;gap:6px}
+.route-series .leaf-controls output{font-size:14px;margin-right:6px}
+.route-series .leaf-controls button{width:44px;height:44px}
+.paper[aria-hidden=true] .trip{pointer-events:none}
+.paper-track .method{margin-top:12px}
+.method summary{cursor:pointer;display:flex;gap:10px;align-items:center;width:fit-content;list-style:none;min-height:40px;font-size:15px;color:var(--sub)}
+.method summary::-webkit-details-marker{display:none}
+.method summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.3px 1.3px 0;transform:rotate(45deg) translateY(-2px)}
+.method[open] summary:after{transform:rotate(225deg)}
+.method small{margin:0 0 9px}
+.method+.folio-link{margin-top:0}
+.count-grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:5px;width:min(87%,326px);margin-block:18px}
+.count-grid i{display:block;background:#dce4f1;aspect-ratio:1;border-radius:50%}
+.count-grid i:nth-child(-n+9){background:var(--blue)}
+.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;margin-top:clamp(28px,4.2vw,70px)}
+.issues article svg{height:auto;display:block;margin-bottom:28px}
+.folio .issues h3{font-size:clamp(23px,2.13vw,34px);line-height:1.13}
+.folio .issues p{font-size:clamp(17px,1.32vw,21px);line-height:1.43;max-width:31ch;margin-top:14px}
+.folio .is-tpp h2{max-width:19ch}
+.folio.is-tpp .record h2{margin-bottom:clamp(24px,3vw,48px)}
+.folio .moments p{font-size:clamp(16px,1.18vw,19px);line-height:1.42;margin-top:12px}
+.folio .moments small{margin-top:18px}
+.folio.is-tpp .folio-hero p{max-width:47ch}
+.folio.is-tpp .leaders{padding-block:clamp(34px,4vw,58px)}
+@media(prefers-reduced-motion:no-preference){
+ .route-picture img{transition:transform .65s cubic-bezier(.15,.55,.3,1)}
+ .route-picture:hover img{transform:scale(1.025)}
+ .issues article{animation:none}
+ .entered .issues article{animation:issue-arrive .6s cubic-bezier(.2,.8,.22,1) both}
+ .entered .issues article:nth-child(2){animation-delay:.1s}
+ .entered .issues article:nth-child(3){animation-delay:.2s}
+ @keyframes issue-arrive{from{transform:translateY(12px);opacity:0}}
+}
+@media(min-width:761px) and (max-width:1020px){
+ .folio .traveler{gap:32px}
+ .travel-links{gap:4px 14px}
+ .travel-links a{gap:5px}
+ .trip .byline{margin:21px 0 8px;max-width:calc(100% - 124px)}
+ .route-series .leaf-controls output{display:none}
+ .mini-trip{gap:4%}
+ .mini-trip li{font-size:14px}
+ .issues{gap:3.4%}
+ .folio .issues h3{font-size:21px}
+ .folio .issues p{font-size:16px}
+}
+@media(max-width:760px){
+ .folio .traveler{grid-template-columns:minmax(0,1fr);gap:24px}
+ .folio .traveler .traveler-copy{order:0}
+ .travel-links{margin-top:12px;gap:0 16px}
+ .travel-links a{font-size:15px;gap:6px}
+ .travel-links a:last-child{border:0}
+ .route-series{max-width:490px;width:100%;justify-self:center}
+ .route-picture{border-radius:5px 5px 30px}
+ .route-picture img{aspect-ratio:1.55}
+ .folio .route-picture h3{font-size:clamp(22px,6.1vw,30px)}
+ .folio .trip .mini-trip{gap:12px;margin-top:18px}
+ .mini-trip li{font-size:clamp(13px,3.57vw,16px)}
+ .mini-trip span{font-size:13px}
+ .trip .byline{margin-top:18px;max-width:calc(100% - 116px);margin-bottom:4px;font-size:11.5px;line-height:1.4;min-height:34px}
+ .route-series .leaf-controls{bottom:0}
+ .route-series .leaf-controls output{position:absolute;clip-path:inset(50%);white-space:nowrap}
+ .count-grid{width:235px;gap:4px;margin-block:14px}
+ .paper-details{gap:20px}
+ .method{margin-top:4px}
+ .method summary{min-height:44px}
+ .issues{grid-template-columns:minmax(0,1fr);gap:26px;margin-top:30px}
+ .issues article{display:grid;grid-template-columns:40px 1fr;gap:0 16px}
+ .issues article svg{grid-row:1/3;align-self:start;margin:1px 0 0;width:40px}
+ .folio .issues p{font-size:16px;margin-top:7px;line-height:1.36;max-width:40ch}
+ .folio .issues h3{font-size:22px}
+ .folio.is-tpp .record .moments article{display:block}
+ .folio.is-tpp .moments .plate{aspect-ratio:16/9;margin-bottom:15px;border-radius:6px 6px 24px 6px}
+ .folio.is-tpp .moments .plate .lens{height:34px;width:34px;right:10px;bottom:10px}
+ .folio.is-tpp .moments small{margin:0;font-size:13px}
+ .folio.is-tpp .moments h3{font-size:20px;margin-top:5px}
+ .folio.is-tpp .moments p{font-size:15px;margin-top:7px;line-height:1.33}
+}
+@media(max-width:359px){
+ .travel-links{display:grid;grid-template-columns:1fr}
+ .travel-links a{font-size:15px}
+ .issues article{grid-template-columns:32px 1fr;gap:0 12px}
+ .issues article svg{width:32px}
+ .folio .issues h3{font-size:20px}
+ .folio .trip .mini-trip{gap:10px}
+ .mini-trip li{font-size:12.5px}
+ .folio .route-picture h3{font-size:21px}
+}
+
+
+/* Логотип и роль партнёра на общей подложке. */
+#partners .alliances{gap:clamp(16px,1.6vw,24px)}
+#partners .alliances article{background:#f2f5fb;gap:clamp(28px,3vw,48px);padding:clamp(26px,3vw,48px)}
+#partners .alliances article+article{background:#6633ff;color:white}
+#partners .alliances article+article :is(h3,span){color:white}
+#partners .alliances h3{margin:0;line-height:1.13;font-size:clamp(22px,1.9vw,31px);text-wrap:balance}
+#partners .alliances span{font-size:clamp(15px,1.17vw,18px);margin-bottom:6px}
+#partners .logo-line,#partners .alliances article:first-child .logo-line{height:clamp(60px,5.3vw,84px);min-height:0}
+#partners .bag-logo{width:clamp(152px,14vw,213px);filter:brightness(0) invert(1)}
+#partners .mgp-logo{width:clamp(190px,17vw,262px);max-width:100%}
+@media(max-width:760px){
+ #partners .alliances{gap:14px}
+ #partners .alliances article{padding:21px 23px 24px;gap:22px;border-radius:6px 6px 30px}
+ #partners .logo-line,#partners .alliances article:first-child .logo-line{height:46px}
+ #partners .mgp-logo{width:161px}
+ #partners .bag-logo{width:132px}
+ #partners .alliances h3{font-size:clamp(20px,5.4vw,23px)}
+ #partners .alliances span{font-size:14px;margin-bottom:4px}
+}
+
+
+/* The first picture keeps its author and licence with the active slide. */
+.group-gallery {width:100%;min-width:0}
+.group-pictures {position:relative;overflow:hidden;border-radius:6px 6px 38px 6px;aspect-ratio:3/2;touch-action:pan-y pinch-zoom}
+.is-tpp .group-gallery .group-pictures .plate {
+ position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;
+ visibility:hidden;pointer-events:none;border-radius:inherit
+}
+.is-tpp .group-gallery .group-pictures .plate.is-current {
+ opacity:1;visibility:visible;pointer-events:auto;z-index:1
+}
+.is-tpp .group-gallery .group-pictures .plate img {
+ height:100%;width:100%;object-fit:cover;object-position:50% 49%;user-select:none
+}
+.group-gallery .group-pictures .plate:focus-visible {outline-offset:-4px}
+.group-gallery .group-pictures .plate .lens {bottom:13px;right:13px}
+.group-toolbar,.group-control {display:flex;align-items:center}
+.group-toolbar {justify-content:space-between;gap:12px;padding:12px 0 4px;min-height:74px}
+.group-captions {flex:1}
+.group-gallery .group-captions small {font-size:14px;line-height:1.28;margin:0;text-wrap:pretty}
+.group-gallery [hidden]{display:none}
+.group-control {gap:4px;flex-shrink:0}
+.group-control button {width:44px;height:44px;margin:0;padding:0;display:grid;place-items:center;
+ background:transparent;border-radius:50%;border:1px solid var(--rule);color:#365077;cursor:pointer}
+.group-control .group-play {border-color:transparent}
+.group-control .group-play:before {content:'';width:7px;height:12px;border-inline:2px solid currentColor;box-sizing:border-box}
+.group-control .group-play.paused:before {height:0;width:0;border:6px solid transparent;border-left:10px solid currentColor;border-right:0;translate:1px 0}
+.group-control button:hover {color:var(--blue);background:#f1f5ff}
+.group-meter {height:2px;margin-top:8px;background:var(--rule);overflow:hidden}
+.group-meter span {display:block;width:20%;height:100%;background:var(--blue)}
+@media(prefers-reduced-motion:no-preference) {
+ .group-gallery .plate {transition:opacity .62s ease,visibility 0s .62s}
+ .group-gallery .plate.is-current {transition:opacity .62s ease,visibility 0s}
+ .group-meter span {transition:transform .48s cubic-bezier(.3,.75,.22,1)}
+}
+@media(max-width:980px) {
+ .group-gallery .group-captions small{font-size:13px}
+ .group-toolbar {min-height:86px;padding:9px 0 3px;gap:8px}
+ .group-control {gap:0}
+}
+@media(max-width:395px) {
+ .group-toolbar {flex-direction:column-reverse;align-items:flex-start;gap:4px;min-height:114px}
+ .group-control {align-self:center;gap:8px}
+ .group-captions {align-self:center;text-align:center}
+}

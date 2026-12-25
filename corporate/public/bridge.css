@@ -1,0 +1,9 @@
+.profile-card .go-segment {display:grid; position:relative; gap:6px; justify-items:start; align-content:start; padding:24px; cursor:pointer; list-style:none; color:var(--ink)}
+.profile-card:not([open])>.go-segment {height:100%; grid-template-rows:auto 1fr}
+  .profile-card .go-segment {padding-block:18px}
+.profile-card .go-segment::-webkit-details-marker {display:none}
+.profile-card .go-segment:focus-visible {border-radius:11px}
+  .profile-card .go-segment:is(:hover,:focus-visible) .card-mark {--assembled:1}
+@media(max-width:760px){.profiles .profile-card .go-segment{grid-template-columns:45px 1fr 30px;grid-template-rows:auto;align-items:center;gap:14px;padding:20px 16px}.profiles .profile-card .go-segment .card-mark{margin:0}}
+@media(max-width:500px){.profiles .profile-card .go-segment{gap:10px;grid-template-columns:40px 1fr 28px;padding:17px 12px}}
+.learning .text-link+.text-link{margin-left:18px}

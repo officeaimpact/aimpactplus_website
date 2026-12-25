@@ -1,0 +1,285 @@
+.bar .brand {min-width:44px}
+.bar .brand-full {container:brand / inline-size;flex:0 1 140px}
+.bar .button {flex:none;white-space:nowrap}
+.brand .word-logo {display:none;width:100%;height:auto;transform:none}
+.brand-full .word-logo {display:block}
+.brand-full .symbol {display:none}
+/* Let the actual room left by the menu and the action choose the mark. */
+@container brand (max-width:96px) {
+  .brand-full .word-logo {display:none}
+  .brand-full .symbol {display:block;width:44px;height:auto;transform:none}
+}
+@media(max-width:980px) {
+  .bar .brand-full {flex-basis:114px}
+  .bar nav {gap:10px;font-size:12px}
+}
+@media(max-width:820px) and (min-width:761px) {
+  .bar .brand-full {flex-basis:107px}
+  .bar .button {font-size:13px;padding:10px 12px}
+  .bar {gap:8px}
+}
+@media(max-width:390px) {
+  .bar .brand-full {flex-basis:clamp(91px,28vw,108px)}
+  .bar .button {padding-inline:11px;font-size:12px}
+  .bar {gap:3px}
+}
+/* One readable headline, even when the visitor scrolls immediately. */
+.hero-copy .accent {color:var(--blue)}
+.hero-copy .leadline {font-size:clamp(16px,1.36vw,20px);line-height:1.4;margin:20px auto 0;max-width:31em;letter-spacing:-.02em;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference) {
+ .hero-copy .accent {animation:accent-in .8s ease-out both}
+ @keyframes accent-in {from {color:var(--ink)} to {color:var(--blue)}}
+}
+.split-hero .hero-copy {width:min(100%,1340px);text-align:left}
+.split-hero .headline {display:grid;grid-template-columns:63% 31%;justify-content:space-between;align-items:end}
+.split-hero .headline p {font-size:clamp(16px,1.32vw,20px);margin:0 0 .4em;line-height:1.43;text-wrap:pretty}
+.split-hero .next {margin-top:20px}
+@media(min-width:761px) {
+ .cover {gap:clamp(16px,3.8svh,48px);justify-content:center;padding-block:20px 46px}
+ .hero-copy h1 {font-size:clamp(42px,min(5.1vw,8.35svh),88px);line-height:1.045}
+ .cover-slot {width:min(79vw,1120px);height:min(29.5svh,308px)}
+ .cover .next {margin-top:13px}
+ .split-hero .hero-copy h1 {font-size:clamp(36px,min(5.2vw,9.3svh),78px);line-height:1.03}
+ .split-hero .cover-slot {width:min(88vw,1260px);height:min(32svh,340px)}
+}
+@media(min-width:761px) and (max-height:640px) {
+ .cover{gap:12px;padding-block:12px 32px}
+ .hero-copy .leadline{margin-top:10px}
+ .cover .next{margin-top:6px}
+ .split-hero .headline p{font-size:15px}
+}
+@media(max-width:760px) {
+ .hero-copy .leadline {margin-top:15px;line-height:1.32}
+ .hero-copy .leadline {max-width:29em}
+ .split-hero .headline {display:block}
+ .split-hero .headline h1 {font-size:clamp(26px,8.4vw,57px)}
+ .split-hero .headline p {margin:16px 0 0;font-size:16px}
+ .split-hero .next {margin-top:10px}
+ .cover {padding-bottom:52px}
+}
+@media(max-width:760px) and (min-height:755px) {
+  /* The held paragraph and the real CTA share the same vertical anchor. */
+  .sequence .split {padding-top:clamp(44px,calc(26svh - 144px),116px)}
+  .sequence .source-slot,.sequence .map-slot,.sequence .result-slot {height:min(30svh,275px)}
+}
+@media(max-width:760px) and (max-height:650px) {
+ .split-hero .headline p {margin-top:10px;font-size:14px}
+ .split-hero .next {margin-top:4px}
+}
+/* Keep the editorial variants inside the existing four scenes. */
+.split-hero .wide-break {display:none}
+.chapter .copy h2,.reading .copy h2 {text-wrap:balance}
+.sequence .copy p:not(.deliverable) {text-wrap:pretty}
+@media(min-width:761px) {
+ :root:not(.split-hero) .hero-copy h1 {font-size:min(4.42vw,7.85svh,69px)}
+ .hero-copy .leadline {max-width:38em}
+ .split-hero .headline h1 {font-size:clamp(32px,min(4.1vw,7.6svh),64px)}
+ .split-hero .headline p {max-width:none}
+ .sequence .copy h2 {font-size:clamp(33px,min(4.16vw,8svh),61px);line-height:1.07}
+ .sequence .copy p:not(.deliverable) {font-size:clamp(16px,1.29vw,20px);max-width:46ch}
+}
+@media(max-width:760px) {
+ .hero-copy .leadline {text-wrap:balance}
+ .sequence .copy h2 {font-size:clamp(28px,8.35vw,46px);line-height:1.07}
+ .sequence .copy p:not(.deliverable) {line-height:1.4;margin-top:12px}
+ .sequence .copy .deliverable {margin-top:15px;padding-top:10px}
+}
+@media(max-width:760px) and (max-height:700px) {
+ .sequence .copy h2 {font-size:clamp(26px,8vw,33px)}
+ .sequence .copy p:not(.deliverable),.hero-copy .leadline {font-size:15px;line-height:1.38}
+ .sequence .copy .deliverable {margin-top:10px;padding-top:8px;font-size:13px}
+}
+html:has(.request-popup[open]),html.sheet-open {overflow:hidden;scrollbar-gutter:auto}
+html.fixed-gutter:has(.request-popup[open]),html.fixed-gutter.sheet-open {scrollbar-gutter:stable}
+.request-popup {padding:0;border:0;border-radius:22px;width:min(584px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;color:var(--ink);background:#f5f7fc;box-shadow:0 20px 80px #10245430}
+.request-popup::backdrop {background:rgb(18 28 48 / .38);backdrop-filter:blur(5px)}
+.popup-content {padding:clamp(23px,3.9vh,36px)}
+.popup-head {display:flex;align-items:center;justify-content:space-between;gap:14px}
+.popup-head h2 {font-size:clamp(30px,3.3vw,42px);line-height:1.07;outline:none}
+.popup-head .dialog-close {flex:none;width:44px;height:44px;background:white}
+.popup-content .method legend {float:left;padding-top:10px}
+.popup-content .channels {justify-content:end;margin-top:0}
+.popup-content .topic {margin:-9px 0 7px}
+.brief .restore-topic:not([hidden]) {
+  display:block; min-height:44px; margin:0 0 6px; padding:0;
+  background:none; border:0; color:#284e9e; font:inherit; font-size:15px;
+}
+.brief .restore-topic:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:3px}
+.brief .topic span {overflow-wrap:anywhere}
+.request-popup :is(input,textarea,button) {scroll-margin-block:14px}
+.request-popup .received {margin-top:30px}
+.popup-content .brief textarea {min-height:100px}
+.popup-content .send-line {gap:12px}
+.popup-content .send-line small {max-width:30ch}
+.popup-content .dialog-close {border-color:#dbe1ec}
+@media(min-width:761px) and (max-height:740px) {
+ .popup-content{padding:21px 30px}
+ .popup-head h2{font-size:34px}
+ .popup-content .brief textarea{min-height:88px;padding:11px 15px}
+ .popup-content .brief .attach{margin-block:0}
+ .popup-content .send-line{margin-top:10px}
+}
+@media(max-width:760px) {
+ .request-popup {margin:auto 0 0;border-radius:22px 22px 0 0;width:100%;max-height:calc(100dvh - 14px)}
+ .popup-content {padding:20px var(--edge) max(22px,env(safe-area-inset-bottom))}
+ .popup-content .send-line small {max-width:100%}
+ .popup-head h2{font-size:clamp(27px,7vw,34px)}
+}
+@media(max-width:389px) {
+ .popup-content .method legend{float:none;padding:0}
+ .popup-content .channels{justify-content:start}
+}
+/* Keep the question, context and full-size controls together on short phones.
+   The dialog itself can still scroll for the optional URL or validation errors. */
+@media(max-width:760px) and (max-height:740px) {
+ .request-popup .popup-content {padding-block:14px max(14px,env(safe-area-inset-bottom))}
+ .request-popup .popup-head {margin-bottom:10px}
+ .request-popup .topic:not([hidden]),.request-popup .restore-topic:not([hidden]) {margin:0 0 4px}
+ .request-popup .brief textarea {height:92px;min-height:92px}
+ .request-popup .brief .attach {margin:0}
+ .request-popup .consent-row {margin:6px 0 0}
+ .request-popup .consent-row label {padding:4px 0}
+ .request-popup .send-line {margin-top:8px;gap:8px}
+}
+@media(max-width:760px) and (max-height:630px) {
+ .request-popup .popup-head h2 {font-size:24px}
+ .request-popup .popup-head {margin-bottom:6px}
+ .request-popup .brief .method legend {
+   position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden;
+ }
+ .request-popup .brief .channels {justify-content:start; margin-bottom:6px}
+ .request-popup .brief textarea {height:76px;min-height:76px}
+ .request-popup .brief :is(input:not([type=checkbox],[type=radio]),textarea):not([hidden]) {padding-block:10px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .request-popup[open] {animation:pop-in .26s cubic-bezier(.15,.7,.25,1)}
+ .request-popup[open]::backdrop {animation:tint .22s ease-out}
+ @keyframes pop-in {from {transform:translateY(16px);opacity:0}}
+ @keyframes tint {from {opacity:0}}
+}
+
+/* A short upward return with stationary navigation and no intermediate chapters. */
+.returning-home header {view-transition-name:site-bar}
+.returning-home::view-transition {background:white;pointer-events:none}
+.returning-home::view-transition-group(site-bar) {z-index:2;inset:0 auto auto 0;width:100%;height:var(--bar);transform:none;animation-duration:0s}
+.returning-home::view-transition-old(site-bar) {animation:none;mix-blend-mode:normal}
+.returning-home::view-transition-new(site-bar) {animation:none;mix-blend-mode:normal}
+.returning-home::view-transition-group(root) {z-index:0;animation-duration:0s}
+.returning-home::view-transition-old(root) {
+  animation:home-away 186ms cubic-bezier(.35,0,.7,1) both;mix-blend-mode:normal
+}
+.returning-home::view-transition-new(root) {
+  animation:home-in 355ms 163ms cubic-bezier(.2,.65,.25,1) both;mix-blend-mode:normal
+}
+@keyframes home-away {to {transform:translateY(30px);opacity:0}}
+@keyframes home-in {from {transform:translateY(-32px);opacity:0}}
+@media (max-width:370px) and (max-height:650px) {
+  .hero-copy h1 {font-size:8.6vw}
+}
+@media (max-width:760px) and (max-height:680px) {
+  [data-story="decision"] .hero-copy h1 {font-size:min(8.5vw,4.6svh)}
+  [data-story="decision"] .hero-copy .leadline {font-size:clamp(14px,2.4svh,15px);line-height:1.32;margin-top:10px}
+  [data-story="decision"] .cover-slot {height:21svh}
+}
+
+/* The mobile title and the desktop title share a single accessible H1. */
+.phone-title {display:none}
+@media(max-width:760px) {
+  .desktop-title,.desktop-detail {display:none}
+  .phone-title {display:inline}
+  [data-story="decision"] .cover .hero-copy h1 {
+    font-size:clamp(25px,min(8.2vw,5.25svh),44px);
+    line-height:1.08;max-width:none;letter-spacing:-.043em
+  }
+  [data-story="decision"] .cover .leadline {
+    max-width:21em;margin-top:clamp(14px,2.25svh,22px);
+    font-size:clamp(15px,3.8vw,17px);line-height:1.4
+  }
+  [data-story="decision"] .brief-cover .hero-copy h1 {font-size:clamp(22px,6.95vw,42px)}
+  /* Match the grid of the text layer and the mosaic. The small action
+     below the artwork remains a real link throughout the transition. */
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) {
+    --art-h:min(51.5vw,29svh,234px);
+    --action-h:48px;
+    --action-gap:clamp(0px,calc(25svh - 40vw),68px);
+    --stack: minmax(min-content,1fr) var(--art-h) calc(var(--action-h) + var(--action-gap));
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--stack);
+    gap:clamp(18px,4.5svh,50px);
+    padding-block:clamp(20px,4svh,44px) max(env(safe-area-inset-bottom),clamp(24px,6svh,60px))
+  }
+  .cover {min-width:0}
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) .hero-copy {
+    grid-area:1/1/-1/2;align-self:stretch;display:grid;grid-template-rows:var(--stack);
+    grid-template-columns:minmax(0,1fr);align-items:center;justify-items:center;gap:inherit
+  }
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) .headline {grid-row:1}
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) .next {
+    grid-row:3;margin:var(--action-gap) 0 0;font-size:15px;min-height:44px;padding-inline:5px
+  }
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) .next i {width:31px;height:31px}
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) .cover-slot {
+    grid-area:2/1;justify-self:center;height:var(--art-h)
+  }
+  [data-story="decision"]:not(.split-hero) .cover:not(.brief-cover) .pause {
+    z-index:4;bottom:calc(-1 * clamp(18px,4.5svh,50px) - var(--action-gap) - 46px)
+  }
+  .sequence .final-copy {text-align:center}
+  .sequence .final-copy h2,.sequence .final-copy p:not(.deliverable) {
+    margin-inline:auto;text-wrap:balance
+  }
+  .sequence .final-copy p:not(.deliverable) {max-width:23em}
+}
+
+/* The real next link belongs to the chapter, outside the mirrored .copy.
+   Reserve space underneath the artwork even with native scrolling or zoom. */
+.sequence {
+  --next-bottom:clamp(16px,4.2svh,48px);
+  --next-room:calc(var(--next-bottom) + 56px);
+}
+.chapter-next {
+  position:absolute;bottom:var(--next-bottom);left:50%;translate:-50% 0;
+  z-index:3;min-height:44px;margin:0;padding:0 8px;white-space:nowrap;
+  font-size:clamp(14px,1.04vw,16px);border-radius:24px;
+}
+.chapter-next i {width:30px;height:30px}
+.sequence.is-moving [data-step]:not(.at-rest) {pointer-events:none}
+/* Fade the CTA in without shifting its hit area during the final frames. */
+.sequence.is-moving:not(.can-inquire) #result .ask {transform:none}
+.sequence.is-paging #result .ask {pointer-events:none}
+.sequence.is-moving .chapter-next:not(.at-rest) {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .chapter-next.at-rest {animation:next-in .22s ease-out}
+  [data-step] i {transition:background .18s,color .18s,border-color .18s}
+  @keyframes next-in {from {opacity:0}}
+}
+@media (hover:hover) {
+  [data-step]:hover i {background:var(--blue);color:white;border-color:var(--blue)}
+}
+@media (min-width:761px) {
+  .sequence .split {padding-block:var(--next-room)}
+  .sequence .split .slot {max-height:max(150px,calc(var(--scene) - 2 * var(--next-room)))}
+}
+@media (max-width:760px) {
+  .sequence {--next-bottom:max(env(safe-area-inset-bottom),clamp(24px,6svh,60px))}
+  .sequence .split {padding-bottom:var(--next-room)}
+  .chapter-next {font-size:clamp(13px,3.55vw,15px);min-height:48px}
+  .chapter-next i {width:31px;height:31px}
+}
+@media (max-height:700px) {
+  .sequence {--next-bottom:max(env(safe-area-inset-bottom),12px)}
+}
+@media (max-width:760px) and (max-height:600px) {
+  .sequence .split {padding-top:12px;gap:12px}
+  .sequence .copy .ask {margin-top:12px;min-height:44px}
+}
+
+.bar > .button[data-entry="header"] {
+  background:#365ed0;color:white;transition:background .18s ease;
+}
+.bar > .button[data-entry="header"]:is(:hover,:focus-visible) {background:#294fbe}
+.bar > .button[data-entry="header"]:active {background:#2344a1}
+.popup-content .popup-head {margin-bottom:clamp(16px,2.7svh,25px)}
+.popup-content .topic {margin-top:0}
+@media (max-height:740px) {
+  .popup-content .popup-head {margin-bottom:12px}
+}
