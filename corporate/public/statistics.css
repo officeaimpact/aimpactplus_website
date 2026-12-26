@@ -1,0 +1,26 @@
+.stats-choice[hidden],.stats-settings[hidden],body:has(dialog[open]) .stats-choice,body:has(.brief:focus-within) .stats-choice{display:none!important}
+.stats-choice,.stats-choice *{box-sizing:border-box}
+.stats-choice{position:fixed;z-index:90;left:clamp(16px,3vw,48px);bottom:max(18px,env(safe-area-inset-bottom));width:min(380px,100vw - 32px);max-height:70dvh;overflow:auto;background:#fff;border:1px solid #d5def2;border-radius:20px;box-shadow:0 12px 45px #182f6e1a;padding:18px 20px 16px;color:#243452;text-align:left;letter-spacing:-.01em;font-size:15px;line-height:1.42}
+.stats-choice p{font:inherit;margin:0;color:inherit;letter-spacing:inherit}
+.stats-choice [data-settings-status]{font-weight:600;margin-bottom:6px}
+.stats-choice [hidden],body:has(.nav-toggle[aria-expanded=true]) .stats-choice{display:none!important}
+.stats-choice a,.stats-settings,.stats-notice a{color:#284db0;text-decoration:underline;text-underline-offset:3px}
+.stats-choice div{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.stats-choice button,.stats-settings{min-height:44px;cursor:pointer;font:inherit;border:0;background:none;padding:0;text-align:left}
+.stats-choice button{flex:1 1 105px;text-align:center;padding:8px 10px;border-radius:28px;border:1px solid #bdccef;background:#f5f8ff;color:#203e8e;font-size:14px;font-weight:500;line-height:1.2}
+.stats-choice button[data-choice=yes]{color:white;background:#345bd2;border-color:#345bd2}
+.stats-choice button:hover{border-color:#284db0}
+.stats-choice button[data-choice=yes]:hover{background:#244abc}
+.stats-settings:focus-visible,.stats-choice :focus-visible{outline:2px solid #284db0;outline-offset:3px}
+.directory-end{flex-wrap:wrap}
+.directory-end .stats-settings{color:inherit;text-decoration:none}
+.directory-end .stats-settings:hover{color:#284db0}
+.stats-notice{margin:40px 0 0;border-top:1px solid #d5def2;padding-top:28px;scroll-margin-top:94px;color:#354258;font-size:clamp(16px,1.35vw,20px);line-height:1.54}
+.stats-notice h2{color:#202631;font-size:clamp(26px,2.4vw,36px);line-height:1.13;letter-spacing:-.035em}
+.stats-notice p,.stats-notice button{margin:16px 0 0}
+@media(max-width:760px){
+  .stats-choice{left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));width:auto;padding:14px 16px;font-size:14px;border-radius:18px}
+  .directory-end .stats-settings{grid-column:1/-1;width:fit-content;font-size:14px}
+  .directory-end:has(.stats-settings:not([hidden])) :is(.directory-name,.to-top){grid-row:4}
+}
+@media print{.stats-choice,.stats-settings{display:none!important}}

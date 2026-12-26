@@ -531,7 +531,11 @@
     // Completing a slow request must not pull the reader back from another section.
     const box = form.getBoundingClientRect();
     const inView = box.top < innerHeight && box.bottom > document.querySelector('header').offsetHeight;
-    if (response?.ok && /^IP-[A-F0-9]{8}$/.test(result?.reference)) return accepted(result.reference, inView);
+    if (response?.ok && /^IP-[A-F0-9]{8}$/.test(result?.reference)) {
+      accepted(result.reference, inView);
+      document.dispatchEvent(new CustomEvent('inquiry:accepted', {detail:values.topic}));
+      return;
+    }
     if (response?.status === 422 && result?.fields) return report(result.fields);
     notify(result?.error || 'Не удалось подтвердить приём заявки. Данные остались в форме. Проверьте соединение и попробуйте ещё раз.');
     if (inView) submit.focus({preventScroll:true});

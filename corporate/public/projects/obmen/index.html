@@ -76,7 +76,9 @@
 <meta property="og:site_name" content="ИИМПАКТ+">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aimpactplus.ru/#organization","@type":"Organization","name":"ИИМПАКТ+","alternateName":"AIMPACT+","legalName":"ООО «ИИМПАКТ ПЛЮС»","url":"https://aimpactplus.ru/","logo":"https://aimpactplus.ru/assets/rebro-packed.svg","taxID":"9705243471"},{"@type":"WebPage","@id":"https://aimpactplus.ru/projects/obmen/#page","name":"Обмен данными о бронировании | ИИМПАКТ+","url":"https://aimpactplus.ru/projects/obmen/","description":"Интерактивная проверка обмена между платформой и поставщиком. Как обработать повторную заявку, поздний ответ или потерю подтверждения.","inLanguage":"ru-RU","isPartOf":{"@id":"https://aimpactplus.ru/#website"},"publisher":{"@id":"https://aimpactplus.ru/#organization"}}]}</script>
 <link rel="icon" type="image/svg+xml" href="../../assets/rebro-packed.svg">
-<!-- /corporate-meta --><meta name="papers" content="525c71713a1077a58da6d7632fd2cde044a18ce81dd2361076a18fa3105da46e"></head><body data-source="exchange" data-topic="svc3-partner">
+<!-- /corporate-meta --><meta name="papers" content="525c71713a1077a58da6d7632fd2cde044a18ce81dd2361076a18fa3105da46e"><link rel="stylesheet" href="../../statistics.css">
+<script defer src="../../statistics.js"></script>
+</head><body data-source="exchange" data-topic="svc3-partner">
 <a class="skip" href="#content">К содержанию</a>
 <header><div class="bar"><a href="../../" class="brand brand-full" aria-label="ИИМПАКТ+, главная"><img class="word-logo" src="../../assets/rebro-word-soft.svg" width="686" height="114" alt="ИИМПАКТ+"><img class="symbol" src="../../assets/rebro-icon-color.svg" width="212" height="133" alt=""></a>
 <button type="button" class="nav-toggle" aria-label="Разделы сайта" aria-expanded="false" aria-controls="sections" hidden></button>
@@ -280,6 +282,7 @@ window.topicData={name:'Платформа или партнёр · Автома
     <span class="directory-name">© ООО «ИИМПАКТ ПЛЮС»</span>
     <a href="../../privacy/">Политика обработки данных</a>
     <a href="../../consent/">Согласие на обработку данных</a>
+    <button type="button" class="stats-settings" data-stats-settings hidden>Настройки cookie</button>
     <a class="to-top" href="#top">В начало <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
@@ -293,4 +296,9 @@ if(['svc3','svc4'].includes(originService)){
  back.href='../../services/'+(product?'razrabotka-i-integratsii':'avtomatizatsiya')+'/#for=partner';
  back.lastChild.textContent=product?' Цифровые продукты':' Автоматизация процессов';
 }
-</script></body></html>
+</script><aside class="stats-choice" aria-label="Настройки cookie" hidden>
+  <p data-settings-status hidden></p>
+  <p>С вашего согласия мы используем cookie для статистики посещений. <a href="/privacy/#analytics">Подробнее</a></p>
+  <div><button type="button" data-choice="no">Отказаться</button><button type="button" data-choice="yes">Принять</button></div>
+</aside>
+</body></html>
