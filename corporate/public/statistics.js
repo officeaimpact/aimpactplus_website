@@ -56,8 +56,11 @@
   function start() {
     if (enabled || !canonical || !canonical.startsWith(host+'/') || read()?.choice !== 'yes') return;
     // Never initialise on a URL that may carry arbitrary user input.
-    if ([...new URLSearchParams(location.search)].some(([k,v]) =>
-      !/^utm_(source|medium|campaign|content)$/.test(k) || !/^[a-z][a-z0-9_-]{0,47}$/i.test(v) || /\d{7}/.test(v))) return;
+    if ([...new URLSearchParams(location.search)].some(([k,v]) => {
+      if (k === 'utm_source' && v === 'chatgpt.com') return false;
+      return !/^utm_(source|medium|campaign|content)$/.test(k) ||
+        !/^[a-z][a-z0-9_-]{0,47}$/i.test(v) || /\d{7}/.test(v);
+    })) return;
     if (location.hash && !/^#[a-z][a-z0-9-]{0,45}$/i.test(location.hash) &&
         !/^#(?:topic|for)=[a-z0-5-]{1,32}(?:&from=[a-z-]{1,25})?$/.test(location.hash)) return;
     enabled = true;
