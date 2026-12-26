@@ -171,3 +171,11 @@
  .worked td:before{content:attr(data-col);display:block;font-size:14px;color:#2c55c1;margin-bottom:3px}
  .worked tr{border-bottom:1px solid var(--rule);padding:12px 0}
 }
+
+/* Сохраняем пропорции оригинальных квадратных обложек интервью. */
+.journal .cover-art.square,.journal .story-link:not(.feature) .cover-art.square{aspect-ratio:1/1;object-fit:contain;border-radius:6px 26px}
+.journal .interview-source{display:inline-block;margin-top:18px;color:#3053c8;font-size:clamp(15px,1.1vw,18px);line-height:1.45;text-decoration:underline;text-underline-offset:.24em;text-decoration-color:#bccaf6}
+.journal .interview-source:hover,.journal .interview-source:focus-visible{text-decoration-color:currentColor}
+@media(min-width:761px){
+ .journal .opening figure:has(.square),.journal .story-link.feature .cover-art.square{width:min(100%,438px);margin:0 auto}
+}
