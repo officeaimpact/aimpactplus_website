@@ -1,0 +1,81 @@
+/* A timetable switch that also works with the keyboard and without JavaScript. */
+.flight-demo {
+  position: relative;
+  min-inline-size: 0;
+  padding: clamp(14px, 3.2vw, 30px);
+  margin: 1.65rem 0 1.1rem;
+  border: 1px solid #d5e0f3;
+  border-radius: 6px 32px;
+  color: #202737;
+  background: #f5f8fe;
+  line-height: 1.28;
+  break-inside: avoid;
+}
+.flight-demo legend {
+  float: left;
+  width: 100%;
+  color: #40567c;
+  margin-bottom: 14px;
+  padding: 0;
+  font-size: 15px;
+}
+.journal .flight-demo input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  clip-path: inset(50%);
+}
+.flight-demo label {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: clamp(14px, 1.15vw, 17px);
+  padding: 6px clamp(11px, 1.9vw, 23px);
+  color: #2a4fab;
+  background: white;
+  border-radius: 40px;
+  border: 1px solid #c8d6f1;
+}
+.flight-demo label+input+label {margin-left: 6px}
+.flight-demo label:hover {border-color: #345ed3}
+.flight-demo input:checked+label {color: white; background: #3156c6; border-color: #3156c6}
+.flight-demo input:focus-visible+label {outline: 2px solid #244aac; outline-offset: 3px}
+#flight-base:checked ~ .flight-results .flight-view:last-child,
+#flight-later:checked ~ .flight-results .flight-view:first-child {display: none}
+.flight-route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(5px, 1.3vw, 22px);
+  margin: 1.35em 0;
+}
+.airport:last-child {text-align: right}
+.airport span, .flight-foot {display: block; color: #42567a; font-size: clamp(14px, 1.15vw, 17px)}
+.airport b {display: block; font-size: clamp(16px, 1.75vw, 24px); font-weight: 500; letter-spacing: -.03em}
+.airport time {display: block; font-variant-numeric: tabular-nums; color: #2752ba; font-size: clamp(29px, 3vw, 43px); font-weight: 500; margin-top: 8px; line-height: 1.2}
+.airport time span {margin-top: 3px; color: #202737; font-weight: 500}
+.flight-track {display:flex; align-items:center; gap:5px; color:#3156c6}
+.flight-track::before,.flight-track::after {content:"";flex:1;border-top:1px dashed #89a0d4}
+.flight-foot {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px;
+  border-top: 1px solid #d2dff4;
+  padding-top: 14px;
+}
+.flight-foot span:first-child {color: #254db6; font-weight: 500}
+@media (max-width: 430px) {
+  .flight-demo {padding: 16px 13px}
+  .flight-demo label {padding-inline: 10px}
+  .flight-track {gap: 1px}
+  .flight-track svg {width: 23px}
+}
+@media print {
+  .flight-demo input, .flight-demo label {display:none}
+  .journal .flight-demo .flight-results .flight-view {display:block !important}
+  .flight-view + .flight-view {padding-top: 16px}
+}
