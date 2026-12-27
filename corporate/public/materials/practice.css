@@ -1,0 +1,146 @@
+/* Quoted notices, sources and transcripts in practical guides. */
+/* The site also uses .evidence for a full-width panel. Source links must
+   stay inline so the surrounding lines remain selectable and clickable. */
+.journal .reading a.evidence {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  width: auto;
+  color: #2952be;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #b2c6ee;
+}
+.journal .reading .evidence:hover {text-decoration-color: currentColor}
+.journal .sample-text {margin: 1.2em 0; padding: 0 0 0 1.15em; border-left: 3px solid #365bd0}
+.journal .reading .sample-text p {color: #1d3768; font-weight: 500}
+.journal .reading .exchange {margin: 1.6em 0 2em}
+.journal .reading .exchange h3 {font-size: clamp(22px,1.9vw,29px); margin-bottom: .75em; line-height: 1.2}
+.journal .reading .exchange p {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 86%;
+  line-height: 1.45;
+  letter-spacing: -.01em;
+  margin: .6em 0 0;
+  padding: .8em 1.1em .9em;
+  border-radius: 20px 20px 20px 4px;
+  background: #f1f5fb;
+  font-size: clamp(16px,1.3vw,19px);
+}
+.journal .reading .exchange strong {display: block; font-size: 14px; font-weight: 550; margin-bottom: .18em; color: #40567c}
+.journal .reading .exchange .guest {margin-left: auto; color: #fff; background: #3156c6; border-radius: 20px 20px 4px 20px}
+.journal .reading .exchange .guest strong {color: #fff}
+.journal .reading .worked td, .journal .reading .worked th {line-height: 1.45; overflow-wrap: anywhere}
+.journal .reading .worked th:first-child {width: 23%}
+.journal .reading .worked th:nth-child(2) {width: 32%}
+.journal .reading .worked td {font-variant-numeric: tabular-nums}
+.journal .reading .worked caption {text-wrap: balance}
+.journal .reading .worked tbody th {font-weight: 550}
+.journal .reading .worked tr, .journal .reading .exchange p {break-inside: avoid}
+.journal .opening h1, .journal .reading h2 {text-wrap: balance}
+@media (max-width: 800px) {
+  .journal .reading .worked tbody th {font-size: 19px; padding-top: 8px; letter-spacing: -.025em}
+  .journal .reading .worked td {padding: 6px 0}
+  .journal .reading .exchange p {max-width: 92%; padding: 12px 16px}
+}
+@media print {
+  .journal .reading .exchange .guest, .journal .reading .exchange .guest strong {background: white; color: #192b4d}
+}
+
+/* A single training booking, shown with two levels of detail. */
+.journal .comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 1.5em;
+}
+.journal .comparison > div, .journal details.exercise {
+  padding: clamp(18px, 2vw, 26px);
+  background: #f3f6fc;
+  border-radius: 6px 32px;
+  break-inside: avoid;
+}
+.journal .comparison > div > span {
+  color: #2b52b6;
+  font-size: 15px;
+  font-weight: 500;
+}
+.journal .reading .comparison h3 {
+  font-size: clamp(22px, 1.7vw, 26px);
+  margin: 12px 0 18px;
+}
+.journal .comparison dl, .journal .comparison dd {margin: 0}
+.journal .comparison dl > div {
+  padding: 10px 0;
+  border-top: 1px solid #d5dff2;
+  line-height: 1.42;
+}
+.journal .comparison dl > div:last-child {padding-bottom: 0}
+.journal .comparison dt {font-size: 15px; color: #526687}
+.journal .comparison dd, .journal .common-status {
+  font-weight: 500;
+  font-size: 17px;
+  margin-top: 2px;
+}
+.journal .common-status {margin-bottom: 8px}
+.journal .reading :is(.comparison,.exercise) summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 18px;
+  cursor: pointer;
+  list-style: none;
+  color: #274fb9;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.journal .reading summary::-webkit-details-marker {display: none}
+.journal .reading summary:focus-visible {outline: 2px solid #3059c8; outline-offset: 3px}
+.journal .reading :is(.comparison,.exercise) summary::after {
+  content: "";
+  margin: -4px 5px 0 0;
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+.journal .reading :is(.comparison,.exercise) details[open] > summary::after,
+.journal .reading .exercise[open] > summary::after {transform: rotate(225deg); margin-top: 4px}
+.journal details.exercise {padding-block: 12px; margin-top: 1.2em}
+.journal .reading .exercise h3 {
+  border-top: 1px solid #d5dff2;
+  padding-top: 20px;
+  margin: 12px 0 8px;
+  font-size: clamp(21px,1.8vw,25px);
+  letter-spacing: -.03em;
+}
+.journal .reading .exercise p {font-size: clamp(17px,1.3vw,19px); line-height: 1.5}
+@media (max-width: 590px) {
+  .journal .comparison {grid-template-columns: 1fr; gap: 12px}
+}
+
+/* Time and sender belong on one line in the shift log. */
+.journal .reading .shift-log th:first-child {width: 15%}
+.journal .reading .shift-log th:nth-child(2) {width: 29%}
+@media (max-width: 800px) {
+  .journal .reading .shift-log tbody tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+    align-items: baseline;
+    padding-block: 14px;
+  }
+  .journal .reading .shift-log tbody th,
+  .journal .reading .shift-log tbody td {padding: 0}
+  .journal .reading .shift-log tbody th {font-variant-numeric: tabular-nums; font-size: 17px}
+  .journal .reading .shift-log tbody td:first-of-type {color: #2b52b6; font-size: 15px}
+  .journal .reading .shift-log tbody td:last-child {grid-column: 1 / -1; margin-top: 6px}
+  .journal .reading .shift-log tbody td::before {content: none}
+}

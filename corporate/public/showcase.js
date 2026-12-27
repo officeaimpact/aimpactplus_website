@@ -105,23 +105,21 @@
   dialog.className='media-viewer';
   dialog.setAttribute('aria-labelledby','view-title');
   dialog.innerHTML='<div class="view-top"><output aria-live="polite"></output><div class="view-tools">'+
-    '<button type="button" class="view-zoom" aria-pressed="false">Увеличить</button>'+
     '<button type="button" class="round-control prev" aria-label="Назад"></button>'+
     '<button type="button" class="round-control next" aria-label="Далее"></button>'+
     '<button type="button" class="media-close" autofocus aria-label="Закрыть">×</button></div></div>'+
-    '<div class="view-composition"><div class="view-pane"><img draggable="false" alt=""></div>'+
+    '<div class="view-composition"><div class="view-pane"><img draggable="false" alt="" tabindex="0" role="button" aria-label="Масштаб изображения" aria-pressed="false"></div>'+
     '<div class="view-details" aria-live="polite"><div class="when"></div><h2 id="view-title"></h2><p></p><small></small><a class="folio-link"></a></div></div>';
   document.body.append(dialog);
   const el=sel=>one(sel,dialog);
-  const pane=el('.view-pane'), picture=el('img'), zoom=el('.view-zoom');
+  const pane=el('.view-pane'), picture=el('img');
   const box=el('.view-composition'), link=el('a'), prev=el('.prev'), next=el('.next');
   let group=[], pos=0, enlarged=false, touch, drag, moved=false;
   function fit(){
     enlarged=false;
+    picture.setAttribute('aria-pressed','false');
     pane.classList.remove('is-zoomed');
     picture.style.width=picture.style.height='';
-    zoom.setAttribute('aria-pressed','false');
-    zoom.textContent='Увеличить';
     pane.scrollTo(0,0);
   }
   function toggle(e){
@@ -129,19 +127,22 @@
     if (!picture.naturalWidth) return;
     const rect=pane.getBoundingClientRect(), w=rect.width, h=rect.height;
     const scale=Math.min(w/picture.naturalWidth,h/picture.naturalHeight);
-    const dx=e.target===picture?e.clientX-rect.x-w/2:0, dy=e.target===picture?e.clientY-rect.y-h/2:0;
+    const dx=e.type==='click'?e.clientX-rect.x-w/2:0, dy=e.type==='click'?e.clientY-rect.y-h/2:0;
     const factor=Math.min(4,Math.max(2.15,1/scale));
     const W=picture.naturalWidth*scale*factor, H=picture.naturalHeight*scale*factor;
     picture.style.width=Math.max(w,W)+'px';
     picture.style.height=Math.max(h,H)+'px';
     enlarged=true;
+    picture.setAttribute('aria-pressed','true');
     pane.classList.add('is-zoomed');
-    zoom.setAttribute('aria-pressed','true');
-    zoom.textContent='Уместить';
     pane.scrollTo((W-w)/2+dx*factor,(H-h)/2+dy*factor);
   }
-  zoom.onclick=toggle;
   picture.onclick=e=>{ if (!moved)toggle(e); moved=false; };
+  picture.onkeydown=e=>{
+    if (e.key!=='Enter' && e.key!==' ') return;
+    e.preventDefault();
+    if (!e.repeat) toggle(e);
+  };
   picture.onpointerdown=e=>{
     moved=false;
     if (enlarged && e.pointerType==='mouse') {

@@ -157,6 +157,14 @@
  .story-link:hover .cover-art,.view-item:hover img{transform:translateY(-4px)}
 }
 
+/* Use the header's breakpoints here. With an inline-size container on
+   the brand, WebKit can retain the narrow article layout after resizing. */
+body[data-topic^="svc"] .bar .brand-full {container: normal}
+@media (max-width: 350px), (min-width: 761px) and (max-width: 870px) {
+  body[data-topic^="svc"] .bar .brand-full .word-logo {display: none}
+  body[data-topic^="svc"] .bar .brand-full .symbol {display: block; width: 44px; height: auto; transform: none}
+}
+
 .worked{border-collapse:collapse;table-layout:fixed;margin:0 0 2.4em;font-size:clamp(16px,1.22vw,18px);width:100%;text-align:left}
 .worked caption{font-weight:500;letter-spacing:-.03em;font-size:1.4em;line-height:1.18;text-align:left;margin-bottom:12px}
 .worked small{font-weight:400;font-size:15px;display:block;margin-top:8px;letter-spacing:0;color:var(--sub)}
@@ -165,6 +173,8 @@
 .worked th:nth-child(2){width:29%}
 .worked thead th{color:#2c55c1;font-size:16px}
 @media(max-width:800px){
+ /* The caption needs the same block layout as the stacked mobile rows. */
+ .worked caption{display:block;width:100%}
  .worked,.worked tbody,.worked tr,.worked th,.worked td{display:block;width:100%!important}
  .worked thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  .worked td,.worked th{border:0;padding:5px 0;line-height:1.4}
