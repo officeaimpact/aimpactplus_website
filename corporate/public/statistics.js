@@ -19,16 +19,32 @@
   let enabled = false;
   let currentScript;
   let expired;
+  let pageOnly = false;
   let previous;
   let pending = 0;
   let dismissed = false;
   let decided = false;
   let writing = false;
+  // The key holds only a decision and its expiry. Never refresh it on a visit.
   const read = () => {
     let saved = memory;
-    try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* local choice for this page only */ }
+    let raw;
+    try {
+      if (!pageOnly) {
+        raw = localStorage.getItem(key);
+        saved = raw === null ? null : JSON.parse(raw);
+      }
+    } catch {
+      if (raw !== undefined) saved = null;
+    }
+    const now = Date.now();
     if (saved && ['yes','no'].includes(saved.choice) && Number.isFinite(saved.until) &&
-        saved.until > Date.now() && saved.until <= Date.now() + lifetime) return saved;
+        saved.until > now && saved.until <= now + lifetime) return saved;
+    memory = null;
+    if (raw !== null && raw !== undefined) {
+      // Another tab may already have written a new choice.
+      try { if (localStorage.getItem(key) === raw) localStorage.removeItem(key); } catch { /* fail closed */ }
+    }
     return null;
   };
   function stop() {
@@ -47,11 +63,9 @@
       }
     } catch { /* Storage restrictions must not affect forms. */ }
   }
-  function checkExpiry() {
+  function scheduleExpiry(saved) {
     clearTimeout(expired);
-    const saved = read();
-    if (saved?.choice !== 'yes') { stop(); return; }
-    expired = setTimeout(checkExpiry, Math.max(100, Math.min(86400000, saved.until-Date.now())));
+    if (saved) expired = setTimeout(sync, Math.max(100, Math.min(86400000, saved.until-Date.now())));
   }
   function start() {
     if (enabled || !canonical || !canonical.startsWith(host+'/') || read()?.choice !== 'yes') return;
@@ -64,7 +78,6 @@
     if (location.hash && !/^#[a-z][a-z0-9-]{0,45}$/i.test(location.hash) &&
         !/^#(?:topic|for)=[a-z0-5-]{1,32}(?:&from=[a-z-]{1,25})?$/.test(location.hash)) return;
     enabled = true;
-    checkExpiry();
     const ym = window.ym ||= function () { (ym.a ||= []).push(arguments); };
     ym.l ||= Date.now();
     const url = canonical + location.search;
@@ -114,11 +127,16 @@
     const choice = e.target.closest('[data-choice]')?.dataset.choice;
     if (!['no','yes'].includes(choice)) return;
     memory = {choice, until:Date.now()+lifetime};
-    try { localStorage.setItem(key,JSON.stringify(memory)); } catch { /* page only */ }
+    try { localStorage.setItem(key,JSON.stringify(memory)); pageOnly = false; } catch {
+      pageOnly = true;
+      // A refused write must not revive an earlier yes on a subsequent read.
+      try { localStorage.removeItem(key); } catch { /* storage disabled */ }
+    }
     decided = true;
     hide();
     if (choice === 'yes') start();
     else stop();
+    scheduleExpiry(memory);
   });
   // Keep the entire opening sequence, its next buttons and the inline
   // inquiry free. Never open a modal or move focus on scroll.
@@ -144,14 +162,18 @@
   const sync = () => {
     const saved = read();
     decided = !!saved;
-    if (previous) hide();
+    if (previous) {
+      status.textContent = 'Яндекс Метрика ' + (saved?.choice === 'yes' ? 'включена' : 'выключена');
+      decline.textContent = saved?.choice === 'yes' ? 'Отключить' : 'Отказаться';
+    }
     offer();
     if (saved?.choice === 'yes') start();
-    else if (enabled) stop();
+    else stop();
+    scheduleExpiry(saved);
   };
-  window.addEventListener('storage', e => { if (!e.key || e.key===key) sync(); });
+  window.addEventListener('storage', e => { if (!e.key || e.key===key) { pageOnly = false; memory = null; sync(); } });
   window.addEventListener('pageshow', e => { if(e.persisted) sync(); });
-  document.addEventListener('visibilitychange', () => { if(!document.hidden && enabled) checkExpiry(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && (enabled || decided || read())) sync(); });
   if (popup) new MutationObserver(() => {
     if (popup.open && !brief?.hidden) goal('lead_open');
   }).observe(popup,{attributes:true,attributeFilter:['open']});
