@@ -510,7 +510,7 @@
     }
   }, true);
   document.addEventListener('close', () => { setTouchRegion(); settleAfterInput(); },true);
-  new MutationObserver(setTouchRegion).observe(navToggle,{attributeFilter:['aria-expanded']});
+  new MutationObserver(() => setTouchRegion()).observe(navToggle,{attributeFilter:['aria-expanded']});
   window.addEventListener('hashchange', release);
   window.addEventListener('pagehide', release);
   window.addEventListener('scroll', onScroll, {passive: true});
