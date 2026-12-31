@@ -1,0 +1,109 @@
+.journal :is(.workshop,.role-card) [hidden] {display:none!important}
+.journal .workshop {
+  box-sizing:border-box;
+  background:#f1f5fc;
+  border-radius:5px 38px;
+  margin-block:1.5em;
+  padding:clamp(20px,2.5vw,34px);
+  color:#212a40;
+}
+.journal .reading .workshop h3 {
+  margin:0 0 .5em;
+  font-size:clamp(24px,2vw,32px);
+  line-height:1.16;
+  letter-spacing:-.035em;
+}
+.journal .reading .workshop p, .journal .reading .role-card p {
+  font-size:clamp(16px,1.25vw,19px);
+  line-height:1.47;
+}
+.journal .work-label {color:#2854bb;display:block;margin-bottom:12px;font-size:15px}
+.journal .work-actions {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
+.journal .work-actions button {
+  appearance:none;
+  font:inherit;
+  font-size:16px;
+  padding:10px 17px;
+  background:white;
+  color:#294eb2;
+  border:1px solid #bdcef3;
+  min-height:46px;
+  border-radius:28px;
+  line-height:1.25;
+  cursor:pointer;
+}
+.journal .work-actions button:disabled {opacity:.5;cursor:default}
+.journal .work-actions button:not(:disabled):hover {border-color:#355bd1}
+.journal .work-actions button:is([aria-pressed=true],:active),
+.journal :is(.role-card,.scorecard) .work-actions button:first-child {
+  background:#3058c8;color:white;border-color:#3058c8
+}
+.journal .work-actions button:focus-visible,.journal .score-line input:focus-visible {
+  outline:2px solid #244ec3;outline-offset:3px
+}
+.journal .quiz output:not(:empty),.journal .reading .score-info:not([hidden]) {
+  border-top:1px solid #cbd9f4;
+  padding-top:16px;
+  display:block;
+  margin:20px 0 0;
+  color:#254788;
+  line-height:1.5;
+  font-size:17px;
+}
+.journal .role-card .work-actions output {font-size:15px;line-height:1.4;color:#214581}
+.journal .role-card .work-actions {margin-bottom:10px}
+.journal .score-line {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) repeat(2,clamp(46px,5vw,72px));
+  align-items:center;
+  font-size:clamp(16px,1.25vw,19px);
+  line-height:1.35;
+  border-top:1px solid #cfdbf5;
+  text-align:center;
+}
+.journal .score-line span:first-child {text-align:left;padding:12px 8px 12px 0}
+.journal .score-head {font-size:15px;color:#415677;border:0}
+.journal .score-line label {display:grid;place-items:center;min-height:46px;align-self:stretch;cursor:pointer}
+.journal .score-line input[type=checkbox] {
+  margin:0;width:22px;height:22px;min-height:22px;box-sizing:border-box;cursor:pointer;accent-color:#3058c8;appearance:auto
+}
+.journal .score-total {font-weight:550;color:#264fb8;font-variant-numeric:tabular-nums;font-size:18px}
+.journal .scorecard .work-actions {margin-top:10px}
+@media(max-width: 520px) {
+  .journal .workshop {padding:22px 16px;border-radius:4px 28px}
+  .journal .work-actions {gap:8px}
+  .journal .work-actions button {padding:9px 13px;font-size:15px}
+  .journal .quiz .work-actions button:last-child {flex-basis:100%}
+  .journal .quiz .work-actions button {flex:auto}
+  .journal .score-line span:first-child {padding-right:3px}
+}
+@media(max-width: 360px) {
+  .journal .workshop {padding-inline:12px}
+  .journal .score-line {font-size:15px}
+  .journal .scorecard .work-actions button {padding-inline:10px}
+  .journal .sheet {flex-wrap:wrap;gap:0}
+}
+@media print {
+  .journal .work-actions {display:none}
+}
+.journal .score-line label:has(:disabled),.journal .score-line input:disabled {cursor:default}
+.journal .score-line input:disabled {
+  appearance:none;
+  background:#fff;
+  border:1px solid #8da7d6;
+  border-radius:5px;
+  opacity:1;
+}
+.journal .score-line input:disabled:checked {
+  background:#3058c8;
+  border-color:#3058c8;
+}
+.journal .score-line input:disabled:checked::after {
+  content:"";
+  display:block;
+  width:5px;height:11px;
+  margin:2px auto;
+  border:solid #fff;
+  border-width:0 2px 2px 0;
+  transform:rotate(45deg);
+}
