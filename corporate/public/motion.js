@@ -105,6 +105,7 @@ let coverObscured=false;
 let anchors = [], layouts = [], homeScale = 0;
 let lastTrim = -1;
 let routes = [];
+let routeGeometry = '';
 let coverLayout;
 let captionBounds = [];
 let coverTravel = 0;
@@ -127,6 +128,9 @@ function progress(y = window.scrollY) {
   if (next===0) return 0;
   if (next<0) return anchors.length-1;
   const leg=next-1;
+  // WebKit may round a fractional chapter offset down to an integer scrollY.
+  if (y - anchors[leg] < 1) return leg;
+  if (anchors[next] - y < 1) return next;
   return leg+clamp((y-anchors[leg])/(anchors[next]-anchors[leg]));
 }
 function place(node,box) {
@@ -194,7 +198,13 @@ function measure() {
   coverTravel = Math.min(28, Math.max(0, spaceAbove - 6));
   captionSlide = phone.matches ? 0 : Math.min(stageRect.width * .045, 65);
   current = progress();
-  routes = [null, planRoutes(1), planRoutes(2)];
+  // ResizeObserver, fonts and pageshow can all report the same geometry.
+  // Keep a partially travelled cover path until the artwork actually moves.
+  const geometry = [columns, ...boxes.flatMap(b => [b.x, b.y, b.scale])].join(',');
+  if (routeGeometry !== geometry) {
+    routes = [null, planRoutes(1), planRoutes(2)];
+    routeGeometry = geometry;
+  }
   lastDrawnPosition = NaN;
   cached.fill('');
   draw();
@@ -247,8 +257,14 @@ function planRoutes(leg) {
         let deepest = 1, missing = 0;
         for (let k = 1; k < routeSteps; k++) {
           const a = first[k], b = second[k];
-          const gap = (a.radius + b.radius) * 1.05 - Math.hypot(a.x - b.x, a.y - b.y);
-          if (gap > missing) { missing = gap; deepest = k; }
+          const span = (a.radius + b.radius) * 1.05;
+          const limit = span - missing;
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const squared = dx * dx + dy * dy;
+          if (limit > 0 && squared < limit * limit) {
+            missing = span - Math.sqrt(squared);
+            deepest = k;
+          }
         }
         if (missing < 1) continue;
         const k = deepest, a = first[k], b = second[k];
@@ -489,7 +505,10 @@ pauseButton.addEventListener('click',()=>{
   pauseButton.querySelector('span').textContent=paused?'▷':'Ⅱ';
   scheduleMotionFrame();
 });
-window.addEventListener('scroll',scheduleMotionFrame,{passive:true});
+window.addEventListener('scroll', () => {
+  // Ordinary scrolling below the opening cannot change its final frame.
+  if (current !== chapters.length - 1 || scrollY < anchors[chapters.length - 1]) scheduleMotionFrame();
+}, {passive:true});
 // Do not redraw a blurred mosaic under the menu or form on every frame.
 // The manual pause setting survives closing the overlay.
 const overlays = new MutationObserver(() => {

@@ -130,11 +130,17 @@
 #news-strip::-webkit-scrollbar{display:none}
 #news-strip li{scroll-snap-align:start}
 .event-tile{background:transparent;display:block;width:100%;border:0;cursor:pointer;padding:0;text-align:left;letter-spacing:-.012em}
+a.event-tile{color:inherit;text-decoration:none}
+a.event-tile strong,.event-mode.has-report h2{text-wrap:balance}
 .event-tile:focus-visible{outline-offset:-2px;border-radius:4px}
 .event-pic{display:block;position:relative;overflow:hidden;border-radius:5px 5px 32px 5px;aspect-ratio:16/9;background:#f0f3f8}
 .event-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .7s cubic-bezier(.16,.76,.2,1)}
 .event-tile .place img{object-position:90% center;scale:1.17;transform-origin:right center}
 .event-go{position:absolute;bottom:15px;right:15px;width:36px;height:36px;background:#ffffffef;font-size:20px;line-height:1;transition:color .3s,background .3s}
+/* The whole photograph is a button. Keep it clear on phones, including landscape. */
+@media(max-width:760px),(pointer:coarse) and (max-height:540px){
+ .event-go{display:none}
+}
 .event-meta{font-size:clamp(13px,1vw,15px);line-height:1.35;color:var(--sub);margin:20px 0 12px;gap:4px 10px;flex-wrap:wrap}
 .event-meta span{color:var(--blue)}
 .event-tile strong{display:block;font-size:clamp(22px,1.9vw,31px);letter-spacing:-.037em;font-weight:var(--heading-weight);line-height:1.14;text-wrap:pretty;max-width:28ch}
@@ -172,6 +178,9 @@ html:has(.media-viewer[open]){overflow:hidden}
 .event-mode h2{font-size:clamp(31px,3.2vw,56px);line-height:1.08;letter-spacing:-.05em}
 .event-mode p{font-size:clamp(17px,1.32vw,21px);margin-top:20px}
 .event-mode .view-details small{margin-top:22px}
+.has-report .view-links{display:flex;flex-wrap:wrap;column-gap:24px;margin-top:18px}
+.has-report .folio-link{margin-top:0}
+.has-report .detail-link{color:var(--sub)}
 @media (max-width:1040px){
  .dispatch{--shown:2}
  .inline-fact{align-items:flex-start;flex-direction:column;gap:10px;margin-top:26px}
@@ -281,6 +290,9 @@ html:has(.media-viewer[open]){overflow:hidden}
  .talk-top img{width:23px}
  .dialogue-stage{padding:12px 9px}
  .dispatch-arrows{gap:0}
+ .event-mode.has-report h2{font-size:25px}
+ .event-mode.has-report p{font-size:16px;margin-top:12px}
+ .has-report .view-links{margin-top:10px;column-gap:16px}
  .dispatch-arrows .round-control{width:38px;height:40px}
  .view-tools .round-control,.media-close{width:40px;height:44px}
 }

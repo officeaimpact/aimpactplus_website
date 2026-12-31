@@ -24,7 +24,7 @@
   let renderedY = scrollY;
   let pending = [];
   let tripDirection = 0;
-  let readingPause = 0;
+  let activeStep = -1;
   let settleTimer = 0;
   let lastPosition = scrollY;
   let touch = null;
@@ -63,31 +63,31 @@
   }
 
   const directionalPan = CSS.supports('touch-action', 'pan-x pan-down pinch-zoom');
-  function setTouchRegion() {
+  function setTouchRegion(y = scrollY) {
     // The browser decides who owns a swipe at touchstart, before JavaScript
     // sees its direction. Leave the exit into the normal document native.
     let region = '';
-    if (directionalPan && points.length && canPage() && (destination !== null || nearResult())) {
+    if (directionalPan && points.length && canPage() && (destination !== null || nearResult(y))) {
       if (returningFromCards()) region = 'last';
       else if (destination !== null) region = 'chapters';
-      else if (scrollY <= points[0] + tolerance) region = 'first';
-      else if (scrollY >= points[last] - tolerance) region = 'last';
+      else if (y <= points[0] + tolerance) region = 'first';
+      else if (y >= points[last] - tolerance) region = 'last';
       else region = 'chapters';
     }
     if (opening.dataset.touchRegion !== region) opening.dataset.touchRegion = region;
     const ready = destination === null && fits && opening.classList.contains('is-moving');
-    nextLinks.forEach((link, index) => {
-      const snapped = Math.abs(scrollY - points[index]) <= tolerance ||
-        (index === last && scrollY > points[last]);
-      link.classList.toggle('at-rest', ready && snapped);
-    });
+    const active = !ready ? -1 : y >= points[last] - tolerance ? last :
+      points.findIndex(point => Math.abs(y - point) <= tolerance);
+    if (active === activeStep) return;
+    nextLinks[activeStep]?.classList.remove('at-rest');
+    nextLinks[active]?.classList.add('at-rest');
+    activeStep = active;
   }
 
   function cancelTrip() {
     cancelAnimationFrame(animation);
     animation = 0;
     destination = null;
-    clearTimeout(readingPause);
     pending = [];
     tripDirection = 0;
     opening.classList.remove('is-paging');
@@ -127,15 +127,16 @@
     if (origin === 'keyboard') focusHeading(index);
   }
 
-  function go(index, following = [], origin = '') {
+  function go(index, following = [], origin = '', continuing = false) {
     const from = scrollY;
-    cancelTrip();
+    if (!continuing) cancelTrip();
     clearTimeout(settleTimer);
     holdingBoundary = false;
     nativeReturn = false;
     const target = stopY(index);
     const distance = target - from;
     if (reduced.matches || Math.abs(distance) <= tolerance) {
+      if (continuing) cancelTrip();
       scrollTo({top: target, behavior: 'instant'});
       setTouchRegion();
       finishLink(index, origin);
@@ -147,14 +148,21 @@
     pending = following;
     opening.classList.add('is-paging');
     setTouchRegion();
-    const start = performance.now();
+    let previous = performance.now();
     const extent = Math.abs(distance) / (points[1] - points[0]);
     const entry = index === last && from > points[last] + tolerance;
-    const fullDuration = index > last ? 630 : entry ? 430 + 230 * Math.min(1, extent) :
-      matchMedia('(max-width:760px)').matches ? 820 : 960;
+    const fullDuration = index > last ? 520 : entry ? 360 + 180 * Math.min(1, extent) :
+      matchMedia('(max-width:760px)').matches ? 600 : 660;
     const duration = Math.max(140, fullDuration * Math.sqrt(Math.min(1, extent)));
+    // Honour distinct swipes without replaying a slow transition for each.
+    // Integrate elapsed time to keep the position continuous as the pace changes.
+    let t = 0;
+    let pace = continuing ? Math.min(duration, 390) : duration;
     function move(now) {
-      const t = Math.max(0, Math.min(1, (now - start) / duration));
+      const elapsed = Math.max(0, now - previous);
+      previous = Math.max(previous, now);
+      if (pending.length) pace = Math.max(Math.min(duration, 310), pace - elapsed * 3);
+      t = Math.min(1, t + elapsed / pace);
       const progress = (1 - Math.cos(Math.PI * t)) / 2;
       const position = from + distance * progress;
       scrollTo({top: position, behavior: 'instant'});
@@ -163,12 +171,9 @@
       if (t < 1) {
         animation = requestAnimationFrame(move);
       } else if (pending.length) {
-        // Several distinct gestures can arrive before the first scene lands.
-        // Show its completed pose before starting the next requested chapter.
-        readingPause = setTimeout(() => {
-          const [next, ...following] = pending;
-          go(next, following);
-        }, 115);
+        // Paint the completed pose, then start the next leg on the next frame.
+        const [next, ...rest] = pending;
+        go(next, rest, '', true);
       } else {
         cancelTrip();
         finishLink(index, origin);
@@ -388,7 +393,7 @@
       enterFromBelow();
       y = scrollY;
     }
-    setTouchRegion();
+    setTouchRegion(y);
     lastPosition = y;
     clearTimeout(settleTimer);
     if (destination === null && y >= 0 && (y < points[last] ||
@@ -511,6 +516,14 @@
   window.addEventListener('scroll', onScroll, {passive: true});
   const sizeObserver = new ResizeObserver(measurePages);
   [bar, ...sections].forEach(section => sizeObserver.observe(section));
+  // A change to Reduce Motion does not always trigger ResizeObserver.
+  // Restore clickable step links after the illustration changes mode.
+  reduced.addEventListener('change', () => {
+    const target = destination;
+    release();
+    if (target !== null && reduced.matches) scrollTo({top:stopY(target), behavior:'instant'});
+    requestAnimationFrame(measurePages);
+  });
   window.addEventListener('resize', measurePages);
   window.visualViewport?.addEventListener('resize', () => {
     if (!canPage() && destination !== null) cancelTrip();

@@ -99,7 +99,7 @@
     update();
   }
 
-  const sources=items('button[data-view]');
+  const sources=items('button[data-view],a.event-tile[data-view]');
   if (!sources.length) return;
   const dialog=document.createElement('dialog');
   dialog.className='media-viewer';
@@ -109,11 +109,12 @@
     '<button type="button" class="round-control next" aria-label="Далее"></button>'+
     '<button type="button" class="media-close" autofocus aria-label="Закрыть">×</button></div></div>'+
     '<div class="view-composition"><div class="view-pane"><img draggable="false" alt="" tabindex="0" role="button" aria-label="Масштаб изображения" aria-pressed="false"></div>'+
-    '<div class="view-details" aria-live="polite"><div class="when"></div><h2 id="view-title"></h2><p></p><small></small><a class="folio-link"></a></div></div>';
+    '<div class="view-details" aria-live="polite"><div class="when"></div><h2 id="view-title"></h2><p></p><small></small><div class="view-links"><a class="folio-link report-link" target="_blank" rel="noopener noreferrer" hidden>Отчёт и презентации →</a><a class="folio-link detail-link"></a></div></div></div>';
   document.body.append(dialog);
   const el=sel=>one(sel,dialog);
   const pane=el('.view-pane'), picture=el('img');
-  const box=el('.view-composition'), link=el('a'), prev=el('.prev'), next=el('.next');
+  const box=el('.view-composition'), link=el('.detail-link'), prev=el('.prev'), next=el('.next');
+  const report=el('.report-link');
   let group=[], pos=0, enlarged=false, touch, drag, moved=false;
   function fit(){
     enlarged=false;
@@ -176,17 +177,27 @@
     el('p').textContent=data.text||'';
     el('small').textContent=data.caption||'';
     el('.when').textContent=data.when||'';
-    link.hidden=!data.link;
-    if(data.link) {
-      link.href=data.link;
-      link.textContent=(data.link.startsWith('#')?'К кейсу':'О проекте')+' →';
+    box.classList.toggle('has-report',!!data.report);
+    report.hidden=!data.report;
+    if (data.report) report.href=data.report;
+    else report.removeAttribute('href');
+    const href=target.getAttribute('href') || data.link;
+    link.hidden=!href;
+    if (href) {
+      link.href=href;
+      const label=data.report?'Читать новость':href.startsWith('#')?'К кейсу':'О проекте';
+      link.textContent=label+' →';
     } else link.removeAttribute('href');
     prev.disabled=pos===0;
     next.disabled=pos===group.length-1;
     pane.classList.remove('incoming');
     picture.decode().then(()=>{if(src===picture.src)pane.classList.add('incoming')}).catch(()=>{});
   }
-  sources.forEach(target=>target.onclick=()=>{
+  sources.forEach(target=>target.onclick=e=>{
+    if (target.matches('a')) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button || !dialog.showModal) return;
+      e.preventDefault();
+    }
     group=sources.filter(item=>item.dataset.view===target.dataset.view);
     show(group.indexOf(target));
     dialog.showModal();
