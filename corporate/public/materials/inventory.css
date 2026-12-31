@@ -1,0 +1,111 @@
+/* One saved search, two readings. Native radio controls also work offline. */
+.journal .inventory-demo {
+  margin:1.5em 0 0;
+  border:1px solid #d5e0f4;
+  border-radius:6px 34px;
+  background:#f3f6fc;
+  min-inline-size:0;
+  padding:clamp(14px,3vw,30px);
+  line-height:1.4;
+  font-size:clamp(15px,1.2vw,18px);
+  font-variant-numeric:tabular-nums;
+  break-inside:avoid;
+}
+.inventory-demo legend {
+  float:left;
+  width:100%;
+  margin-bottom:14px;
+  padding:0;
+  font-weight:500;
+  font-size:1.12em;
+  letter-spacing:-.02em;
+}
+.journal .inventory-demo input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  min-height:0;
+  clip-path:inset(50%);
+}
+.inventory-demo label {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #b4c6eb;
+  background:white;
+  color:#254cad;
+  min-height:44px;
+  padding:6px 18px;
+  margin-right:6px;
+  border-radius:30px;
+  cursor:pointer;
+}
+.inventory-demo input:focus-visible+label {outline:2px solid #2047b3;outline-offset:3px}
+.inventory-demo label:hover {border-color:#2e56c4}
+.inventory-demo input:checked+label,
+.inventory-demo .stay-calendar>div:nth-child(2),
+#stay-2:checked~.stay-calendar>div:last-child {border-color:#3058c8;background:#3058c8;color:white}
+.inventory-caption {margin:22px 0 10px;color:#40577f;font-size:.95em}
+.stay-calendar,.tour-pages {display:grid;gap:8px}
+.stay-calendar {grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.stay-calendar>div,.tour-pages>div {background:#fff;border:1px solid #d6e0f2;padding:13px 2px;border-radius:14px}
+.stay-calendar b,.room-count {display:block;letter-spacing:-.035em}
+.stay-calendar b {font-size:clamp(17px,1.55vw,23px);font-weight:500}
+.room-count {margin-top:12px;font-size:clamp(19px,2vw,30px);font-weight:500}
+.tour-pages {grid-template-columns:repeat(2,minmax(0,1fr))}
+.tour-pages>div {padding:12px 8px}
+.tour-pages b {display:block;padding:0 8px 9px;font-weight:500}
+.tour-pages ul {margin:0;padding:0;list-style:none;display:grid;gap:3px}
+.tour-pages li {padding:7px 8px;display:flex;align-items:baseline;gap:12px;border-radius:8px;color:#43567a}
+.tour-pages li span {font-size:.88em}
+.tour-pages .meal-match {color:#fff;background:#3058c8;font-weight:500}
+#tours-1:checked~.tour-pages>div:last-child {border:1px dashed #8ba2ce;background:transparent}
+#tours-1:checked~.tour-pages>div:last-child li {color:#536381;background:transparent;font-weight:400}
+.inventory-demo output {
+  display:grid;
+  padding-top:18px;
+  border-top:1px solid #cfdbf0;
+  margin-top:20px;
+}
+.inventory-demo output>span {grid-area:1/1;align-self:start;text-wrap:pretty}
+.inventory-demo output strong {
+  display:block;
+  font-weight:500;
+  font-size:clamp(25px,2.5vw,36px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  margin-bottom:7px;
+  color:#244ebd;
+}
+/* Reserve space for the longer answer to keep the next paragraph still. */
+.inventory-demo input:first-of-type:checked~output>span:last-child,
+.inventory-demo input:last-of-type:checked~output>span:first-child {visibility:hidden}
+@media (max-width:540px) {
+  .tour-pages {grid-template-columns:1fr}
+  .tour-pages>div {padding:10px}
+  .tour-pages li {padding-block:5px}
+  .stay-calendar {gap:5px}
+}
+@media (max-width:350px) {
+  .journal .inventory-demo {padding:12px}
+  .inventory-demo label {padding-inline:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .inventory-demo label,.stay-calendar>div,.tour-pages li {transition:background-color .18s,color .18s}
+}
+/* Preserve the selection when colours are hard to distinguish. */
+.tour-pages>div:first-child .meal-match::after,
+#tours-2:checked~.tour-pages .meal-match::after {
+  content:"";
+  align-self:center;
+  flex:none;
+  margin-left:auto;
+  width:.4em;
+  height:.72em;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:translateY(-.08em) rotate(45deg);
+}
+@media (forced-colors:active) {
+  .inventory-demo input:checked+label {outline:3px double Highlight;outline-offset:-5px}
+}
